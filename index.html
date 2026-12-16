@@ -131,7 +131,8 @@ p{margin:0;max-width:62ch}
 </section>
 
 <style>
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
+@media (min-width:1200px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
 .tile{background:var(--night);padding:28px 24px 30px;display:flex;flex-direction:column;gap:8px;transition:background .3s}
 .tile:hover{background:var(--night2)}
 .tile .n{font-family:var(--display);font-size:clamp(3.4rem,7vw,6.4rem);line-height:.95;font-variant-numeric:tabular-nums;color:var(--gold)}
@@ -391,6 +392,25 @@ p{margin:0;max-width:62ch}
 .qc li{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:1px solid var(--line);padding-top:8px}
 .qc li b{font:500 .9em var(--mono);color:var(--teal)}
 .qc.d{border-top:5px solid var(--gold)}
+.stp{font-size:1.05em;color:#eef1f7!important;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;max-width:none}
+.stp b{font:600 .7em var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--gold);padding:4px 10px;border-radius:3px;margin-right:10px}
+.pk3{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.pk3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk{padding:14px}.pk h4{font-size:1.3em}.qq p{font-size:.84em;flex-direction:column;gap:2px}.lvs button{font-size:.74rem;padding:5px 7px;grid-template-columns:16px 1fr;gap:6px}.eq{font-size:.74em}}
+.pk{background:var(--night2);border:1px solid rgba(255,255,255,.14);border-top:4px solid #5f77ad;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.pk.d{border-top-color:var(--gold)}
+.pk h4{font:500 1.5em var(--display);margin:0}
+.qq{display:flex;flex-direction:column;gap:8px}
+.qq p{font-size:.92em;display:flex;justify-content:space-between;gap:10px;max-width:none}
+.qq p em{font:500 .85em var(--mono);font-style:normal;color:var(--gold);white-space:nowrap}
+.lvs{display:flex;flex-direction:column;gap:5px}
+.lvs button{display:grid;grid-template-columns:22px 1fr;gap:8px;text-align:left;font:400 .8rem/1.3 var(--body);color:#c3cbdc;background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:6px 9px;cursor:pointer;transition:background .15s,border-color .15s}
+.lvs button b{font:500 .85rem var(--mono);color:#eef1f7}
+.lvs button:hover{border-color:var(--gold)}
+.lvs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.lvs button[aria-pressed="true"] b{color:var(--night)}
+.eq{border-top:1px solid rgba(255,255,255,.2);padding-top:12px;font:500 .86em var(--mono);font-variant-numeric:tabular-nums;color:#c3cbdc;display:flex;flex-direction:column;gap:4px}
+.eq strong{font:500 1.9em var(--display);color:var(--gold)}
+.cv2{background:var(--night2);border-radius:6px;padding:14px 16px;font-size:.92em;max-width:none;color:#eef1f7!important}
 </style>
 <section class="s" id="hitung" style="padding-top:0">
 <div class="in">
@@ -421,37 +441,32 @@ p{margin:0;max-width:62ch}
 </div>
 </div>
 
-<div class="simbox dark rv">
-<h3>Coba sendiri: geser nilainya, lihat hasilnya</h3>
+<div class="simbox dark">
+<h3>Hitung sendiri, dari pertanyaan sampai hasil akhir</h3>
+<p>Ketuk jenjang pada tiap pertanyaan. Semua angka di bawahnya ikut berubah.</p>
+<div class="pre" role="group" aria-label="Contoh calon"><button type="button" data-p="332,332,444">Dampak besar, lengkap</button><button type="button" data-p="121,333,444">Dampak besar, jarang mengajar</button><button type="button" data-p="433,434,233">Akademisi kuat, dampak cukup</button></div>
+
+<p class="stp"><b>Langkah 1</b> Panel menjawab sembilan pertanyaan dengan jenjang 0 sampai 4</p>
+<div class="pk3">
+<div class="pk" id="pk-T"><h4>Mengajar</h4></div>
+<div class="pk" id="pk-R"><h4>Meneliti</h4></div>
+<div class="pk d" id="pk-D"><h4>Dampak</h4></div>
+</div>
+<p class="cv2"><b>Cara mengubah jenjang jadi nilai.</b> Jenjang 0 = 0, jenjang 1 = 25, jenjang 2 = 50, jenjang 3 = 75, jenjang 4 = 100. Angka itu dikalikan berat pertanyaannya, lalu ketiganya dijumlah.</p>
+
+<p class="stp"><b>Langkah 2</b> Tiga nilai digabung menjadi nilai akhir</p>
 <div class="w" role="img" aria-label="Mengajar dihitung 20 persen, meneliti 40 persen, dampak 40 persen"><div class="t"><b>20%</b>Mengajar</div><div class="r"><b>40%</b>Meneliti</div><div class="d"><b>40%</b>Dampak</div></div>
-<div class="sim">
-<div class="ctl">
-<div class="pre" role="group" aria-label="Contoh calon"><button type="button" data-p="65,70,95">Dampak besar, lengkap</button><button type="button" data-p="40,80,100">Dampak besar, jarang mengajar</button><button type="button" data-p="85,90,60">Akademisi kuat, dampak cukup</button></div>
-<label for="sT">Nilai mengajar<output id="oT">65</output><input type="range" id="sT" min="0" max="100" value="65"></label>
-<label for="sR">Nilai meneliti<output id="oR">70</output><input type="range" id="sR" min="0" max="100" value="70"></label>
-<label for="sD">Nilai dampak<output id="oD">95</output><input type="range" id="sD" min="0" max="100" value="95"></label>
-</div>
 <div class="out" aria-live="polite">
-<div class="row"><span>Mengajar <span id="xT">65</span> &times; 20%</span><b id="bT">13</b></div>
-<div class="row"><span>Meneliti <span id="xR">70</span> &times; 40%</span><b id="bR">28</b></div>
-<div class="row"><span>Dampak <span id="xD">95</span> &times; 40%</span><b id="bD">38</b></div>
-<div class="tot"><div><small>Nilai akhir</small><span class="sc" id="sc">79</span></div><span class="vd ok" id="vd">Lolos</span></div>
-<span class="ck" id="c1">Nilai akhir minimal 75</span>
-<span class="ck" id="c2">Tidak ada nilai di bawah 60</span>
-</div>
+<div class="row"><span>Mengajar <span id="xT"></span> &times; 20%</span><b id="bT"></b></div>
+<div class="row"><span>Meneliti <span id="xR"></span> &times; 40%</span><b id="bR"></b></div>
+<div class="row"><span>Dampak <span id="xD"></span> &times; 40%</span><b id="bD"></b></div>
+<div class="tot"><div><small>Nilai akhir</small><span class="sc" id="sc"></span></div><span class="vd ok" id="vd"></span></div>
+<span class="ck" id="c1"></span>
+<span class="ck" id="c2"></span>
 </div>
 <div class="math" data-tex="\text{Nilai akhir}=20\%\times\text{Mengajar}+40\%\times\text{Meneliti}+40\%\times\text{Dampak}">Nilai akhir = 20% × Mengajar + 40% × Meneliti + 40% × Dampak</div>
-<p class="src">Contoh calon di atas ilustrasi. Angka 75 dan 60 adalah titik awal yang disesuaikan pada masa uji coba.</p>
+<p class="src">Tiga contoh calon adalah ilustrasi. Dua pengaman: bukti dampak harus bisa dicek pihak ketiga, dan yang dipakai adalah nilai tengah para panelis supaya satu penilai yang terlalu tinggi atau terlalu rendah tidak mengubah hasil. Pertanyaan, jenjang, berat, serta batas 75 dan 60 adalah usulan awal yang disesuaikan pada masa uji coba.</p>
 </div>
-
-<h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem)">Dari mana nilai 0 sampai 100 itu?</h2>
-<p class="rv" style="font-size:1.1em">Untuk tiap hal, panel menjawab tiga pertanyaan. Jawabannya berjenjang dari 0 (tidak ada bukti) sampai 4 (sangat kuat), lalu diubah menjadi nilai 0 sampai 100.</p>
-<div class="q3">
-<div class="qc rv"><h3>Mengajar</h3><ul><li>Seberapa banyak ia mengajar dan membimbing?<b>40%</b></li><li>Seberapa baik menurut mahasiswa dan rekan dosen?<b>30%</b></li><li>Adakah karya untuk pembelajaran, seperti buku ajar?<b>30%</b></li></ul></div>
-<div class="qc rv" style="--d:.08s"><h3>Meneliti</h3><ul><li>Adakah publikasi di jurnal bereputasi?<b>40%</b></li><li>Apakah karyanya dirujuk peneliti lain?<b>30%</b></li><li>Apakah ia memimpin riset dan membimbing doktor?<b>30%</b></li></ul></div>
-<div class="qc d rv" style="--d:.16s"><h3>Dampak</h3><ul><li>Seberapa banyak orang yang merasakan manfaatnya?<b>50%</b></li><li>Seberapa langsung manfaat itu berasal dari ilmunya?<b>30%</b></li><li>Sudah berapa lama manfaat itu bertahan?<b>20%</b></li></ul></div>
-</div>
-<p class="src rv">Dua pengaman: bukti dampak harus bisa dicek pihak ketiga (misalnya sertifikat paten atau laporan teraudit), dan yang dipakai adalah nilai tengah para panelis supaya satu penilai yang terlalu tinggi atau terlalu rendah tidak mengubah hasil. Pertanyaan dan persentasenya adalah usulan awal.</p>
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Mengapa cara baru <em>lebih masuk akal</em></h2>
 <ol class="les">
@@ -553,13 +568,40 @@ p{margin:0;max-width:62ch}
   // titik 4 dari 100
   var dots=$('#dots');for(var i=0;i<100;i++){var o=d.createElement('i');if(i===27||i===48||i===63||i===91)o.className='p';dots.appendChild(o)}
 
-  // simulator skor
-  var sT=$('#sT'),sR=$('#sR'),sD=$('#sD');
+  // simulator skor: sembilan pertanyaan -> tiga nilai -> nilai akhir
+  var Q={
+   T:{n:'mengajar',w:[.4,.3,.3],q:[
+    ['Seberapa banyak ia mengajar dan membimbing?',['tidak mengajar','sesekali, sebagai dosen tamu','rutin, belum beban penuh','beban mengajar penuh','beban penuh dan membimbing S2/S3 sampai lulus']],
+    ['Seberapa baik menurut mahasiswa dan rekan dosen?',['tidak ada penilaian','kurang','cukup','baik','sangat baik secara konsisten']],
+    ['Adakah karya untuk pembelajaran?',['tidak ada','bahan ajar untuk kelas sendiri','modul yang dipakai program studi','buku ajar yang diterbitkan','buku atau kurikulum yang dipakai kampus lain']]]},
+   R:{n:'meneliti',w:[.4,.3,.3],q:[
+    ['Adakah publikasi di jurnal bereputasi?',['tidak ada publikasi','jurnal nasional','jurnal nasional terakreditasi','jurnal internasional bereputasi','beberapa di jurnal internasional papan atas']],
+    ['Apakah karyanya dirujuk peneliti lain?',['tidak pernah','jarang','dirujuk di tingkat nasional','dirujuk luas di tingkat internasional','menjadi rujukan utama di bidangnya']],
+    ['Apakah ia memimpin riset dan membimbing doktor?',['tidak','anggota tim riset','ketua riset internal kampus','ketua hibah riset nasional','ketua hibah internasional atau promotor doktor yang lulus']]]},
+   D:{n:'dampak',w:[.5,.3,.2],q:[
+    ['Seberapa luas manfaatnya?',['tidak ada bukti','lokal: satu lembaga atau komunitas','daerah: kabupaten atau provinsi','nasional','nasional skala besar atau internasional']],
+    ['Seberapa langsung manfaat itu dari ilmunya?',['tidak terkait','ikut terlibat saja','salah satu penyumbang','penyumbang utama','penemu atau perintisnya']],
+    ['Sudah berapa lama manfaat itu bertahan?',['belum berjalan','kurang dari 1 tahun','1 sampai 3 tahun','3 sampai 5 tahun','lebih dari 5 tahun']]]}
+  },L={T:[3,3,2],R:[3,3,2],D:[4,4,4]},val={};
   function f1(n){return n.toLocaleString('id-ID',{maximumFractionDigits:1})}
+  ['T','R','D'].forEach(function(k){
+    var box=$('#pk-'+k);
+    Q[k].q.forEach(function(q,i){
+      var w=d.createElement('div');w.className='qq';
+      var h='<p><span>'+q[0]+'</span><em>berat '+Math.round(Q[k].w[i]*100)+'%</em></p><div class="lvs" role="group" aria-label="'+q[0]+'">';
+      q[1].forEach(function(t,l){h+='<button type="button" data-k="'+k+'" data-i="'+i+'" data-l="'+l+'" aria-pressed="false"><b>'+l+'</b><span>'+t+'</span></button>'});
+      w.innerHTML=h+'</div>';box.appendChild(w);
+    });
+    var e=d.createElement('div');e.className='eq';e.id='eq-'+k;box.appendChild(e);
+  });
   function calc(){
-    var T=+sT.value,R=+sR.value,D=+sD.value,S=.2*T+.4*R+.4*D;
-    $('#oT').textContent=T;$('#oR').textContent=R;$('#oD').textContent=D;
-    $('#xT').textContent=T;$('#xR').textContent=R;$('#xD').textContent=D;
+    ['T','R','D'].forEach(function(k){
+      var parts=L[k].map(function(l,i){return l*25*Q[k].w[i]}),X=parts[0]+parts[1]+parts[2];val[k]=X;
+      $('#eq-'+k).innerHTML='<span>'+L[k].map(function(l,i){return (l*25)+' × '+Math.round(Q[k].w[i]*100)+'%'}).join(' + ')+'</span><span>= '+parts.map(f1).join(' + ')+'</span><span>Nilai '+Q[k].n+' <strong>'+f1(X)+'</strong></span>';
+      $$('#pk-'+k+' .lvs button').forEach(function(b){b.setAttribute('aria-pressed',L[k][+b.getAttribute('data-i')]===+b.getAttribute('data-l')?'true':'false')});
+    });
+    var T=val.T,R=val.R,D=val.D,S=.2*T+.4*R+.4*D;
+    $('#xT').textContent=f1(T);$('#xR').textContent=f1(R);$('#xD').textContent=f1(D);
     $('#bT').textContent=f1(.2*T);$('#bR').textContent=f1(.4*R);$('#bD').textContent=f1(.4*D);
     var a=S>=75,low=[];if(T<60)low.push('mengajar');if(R<60)low.push('meneliti');if(D<60)low.push('dampak');
     var ok=a&&!low.length,vd=$('#vd');
@@ -568,8 +610,8 @@ p{margin:0;max-width:62ch}
     c1.className='ck'+(a?'':' no');c1.textContent=a?'Nilai akhir minimal 75':'Nilai akhir masih di bawah 75';
     c2.className='ck'+(low.length?' no':'');c2.textContent=low.length?('Nilai '+low.join(' dan ')+' di bawah 60'):'Tidak ada nilai di bawah 60';
   }
-  [sT,sR,sD].forEach(function(x){x.addEventListener('input',calc)});
-  $$('.pre button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-p').split(',');sT.value=v[0];sR.value=v[1];sD.value=v[2];calc()})});
+  $$('.lvs button').forEach(function(b){b.addEventListener('click',function(){L[b.getAttribute('data-k')][+b.getAttribute('data-i')]=+b.getAttribute('data-l');calc()})});
+  $$('.pre button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-p').split(',');['T','R','D'].forEach(function(k,n){L[k]=v[n].split('').map(Number)});calc()})});
   calc();
 
   // saring negara
@@ -619,7 +661,7 @@ p{margin:0;max-width:62ch}
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
     if(!en.isIntersecting)return;var el=en.target;el.classList.add('on');io.unobserve(el);
     $$('[data-count]',el).forEach(countUp);if(el.id==='ledger')runKum();
-  })},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  })},{threshold:.05});
   $$('.rv').forEach(function(el){io.observe(el)});
   // jaring pengaman: apa pun yang sudah di layar saat dimuat langsung tampil
   setTimeout(function(){$$('.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('on')})},1200);
