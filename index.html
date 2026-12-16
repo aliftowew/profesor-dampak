@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalur Profesor Dampak</title>
+<meta name="claude:search" content="Situs presentasi gulir vertikal berbahasa Indonesia tentang usulan kebijakan jalur Profesor Dampak. Pembaca menggulir melewati animasi riak di layar pembuka, angka yang menghitung naik, perbandingan sembilan negara yang bisa disaring, diagram dua jalur menuju profesor, dan simulator skor Tridarma dengan tiga penggeser. Tampilannya biru tua dan emas dengan slot foto. Juga bisa disebut scrollytelling kebijakan atau policy brief interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Rencana: dunia toga dan surat keputusan. Biru-malam dan emas toga, satu warna kedua (toska) untuk "dampak". Motif: titik-titik poin yang diam, riak dampak yang menyebar. Layar gelap dan terang berselang; gerak terbesar di layar pembuka, sisanya tenang. Satu tema, sengaja. */
+:root{--night:#0c1730;--night2:#13244a;--paper:#f2f4f7;--card:#ffffff;--ink:#0f1d3a;--muted:#5b667c;--line:#d6dbe4;--gold:#d9a02b;--gold-ink:#8a6208;--teal:#1a9a86;--teal-soft:#dff2ee;--warn:#b3401f;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:clamp(16px,1.15vw,19px);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.s{position:relative;padding:clamp(72px,12vh,140px) clamp(20px,7vw,120px)}
+.s.dark{background:var(--night);color:#eef1f7}
+.s.dark .muted,.s.dark .src{color:#a9b4cc}
+.in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.5vh,40px)}
+.eyebrow{font:500 .72em var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin:0;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:36px;height:2px;background:currentColor}
+.dark .eyebrow{color:var(--gold)}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.05;max-width:20ch}
+h2 em{font-style:italic;color:var(--gold-ink)}.dark h2 em{color:var(--gold)}
+p{margin:0;max-width:62ch}
+.muted{color:var(--muted)}.src{font-size:.78em;color:var(--muted);max-width:none}
+.num a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.ph{position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,var(--night2),var(--night))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+#top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,4vw,48px);background:rgba(12,23,48,.82);backdrop-filter:blur(10px);color:#eef1f7;font-size:.8rem;transform:translateY(-100%);transition:transform .35s}
+#top.show{transform:none}
+#top b{font:500 1rem var(--display);margin-right:auto;display:flex;align-items:center;gap:10px}
+#top b img{height:26px;width:auto}
+#top nav{display:flex;gap:4px;flex-wrap:wrap}
+#top nav a{text-decoration:none;padding:6px 10px;border-radius:99px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:#a9b4cc;transition:background .2s,color .2s}
+#top nav a:hover,#top nav a.act{background:var(--gold);color:var(--night)}
+@media (max-width:720px){#top nav{display:none}}
+#prog{position:fixed;inset:0 0 auto 0;height:3px;z-index:21;background:transparent}
+#prog i{display:block;height:100%;width:0;background:var(--gold)}
+</style>
+<div id="prog"><i></i></div>
+<header id="top"><b><img src="img/logo.png" alt="" onerror="this.remove()">Profesor Dampak</b>
+<nav><a href="#masalah">Masalah</a><a href="#dunia">Dunia</a><a href="#usulan">Usulan</a><a href="#skor">Skor</a><a href="#regulasi">Regulasi</a><a href="#rekomendasi">Rekomendasi</a></nav></header>
+
+<style>
+#hero{min-height:min(100svh,980px);display:flex;align-items:flex-end;padding-top:clamp(96px,16vh,180px);overflow:hidden;background:var(--night)}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.42}
+#hero .lg{width:clamp(72px,9vw,120px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4))}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,48,.2),rgba(12,23,48,.55) 55%,var(--night))}
+#hero .in{position:relative;z-index:2;width:100%}
+#hero h1{font-size:clamp(3.2rem,11vw,10.5rem);line-height:.9;letter-spacing:-.03em;font-weight:400}
+#hero h1 span{display:block;overflow:hidden}
+#hero h1 i{display:block;font-style:normal}
+#hero h1 .g i{font-style:italic;color:var(--gold)}
+.js #hero h1 i{transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.js #hero h1 .g i{animation-delay:.18s}
+@keyframes rise{to{transform:none}}
+#hero .lead{font-size:clamp(1.05rem,1.7vw,1.45rem);max-width:44ch;color:#d5dcea}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:14px 44px;border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.by .who{display:flex;align-items:center;gap:14px}
+.by .av{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.by div{display:flex;flex-direction:column}
+.by span{font:400 .66em var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9b4cc}
+.cue{font:400 .7em var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a9b4cc;display:flex;align-items:center;gap:10px}
+.cue::before{content:"";width:1px;height:38px;background:var(--gold);transform-origin:top;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+</style>
+<section class="s dark" id="hero">
+<img class="bg" src="img/hero.jpg" alt="" onerror="this.remove()">
+<canvas aria-hidden="true"></canvas>
+<div class="in">
+<img class="lg" src="img/logo.png" alt="Diktisaintek Berdampak" onerror="this.remove()">
+<p class="eyebrow">Policy brief untuk Menteri Pendidikan Tinggi, Sains, dan Teknologi</p>
+<h1><span><i>Profesor</i></span><span class="g"><i>Dampak</i></span></h1>
+<p class="lead">Profesor hari ini diukur dari tumpukan poin. Saatnya manfaat bagi rakyat ikut dihitung.</p>
+<div class="by">
+<div><span>Disampaikan oleh</span>Oki Earlivan</div>
+<div><span>Jabatan</span>Staf Khusus Kemdiktisaintek</div>
+<div><span>Tanggal</span>18 Desember 2026</div>
+<p class="cue" style="margin-left:auto">Gulir</p>
+<p class="src" style="flex-basis:100%;color:#a9b4cc">Foto latar: Ayobandung.com</p>
+</div>
+</div>
+</section>
+
+<style>
+.ask{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media (max-width:860px){.ask{grid-template-columns:1fr}}
+.ask blockquote{margin:0;font-family:var(--display);font-size:clamp(1.6rem,3.3vw,2.9rem);line-height:1.18;text-wrap:balance}
+.ask blockquote mark{background:linear-gradient(transparent 62%,rgba(217,160,43,.45) 62%);color:inherit}
+.cv{aspect-ratio:4/5;max-height:560px;width:100%}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,23,48,.05) 35%,rgba(12,23,48,.75))}
+.cv ul{position:absolute;left:18px;right:18px;bottom:18px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;z-index:2}
+.cv li{background:rgba(255,255,255,.96);color:var(--ink);padding:10px 14px;border-radius:4px;font-size:.88em;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.cv li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");flex:none}
+.stamp{position:absolute;top:16%;left:50%;z-index:3;font:600 clamp(1rem,2.2vw,1.5rem) var(--mono);letter-spacing:.08em;color:var(--warn);border:4px double var(--warn);padding:10px 18px;background:rgba(255,255,255,.92);transform:translateX(-50%) rotate(-9deg);white-space:nowrap}
+.js .stamp{opacity:0;transform:translateX(-50%) rotate(-9deg) scale(2.2);transition:opacity .25s 1.5s,transform .35s 1.5s cubic-bezier(.3,1.4,.5,1)}
+.js .on .stamp{opacity:1;transform:translateX(-50%) rotate(-9deg) scale(1)}
+</style>
+<section class="s" id="masalah">
+<div class="in">
+<p class="eyebrow rv">Pertanyaan pembuka</p>
+<div class="ask">
+<div class="in" style="margin:0">
+<blockquote class="rv">Seorang doktor sudah <mark>10 tahun mengajar</mark>, <mark>menulis paper</mark>, memegang <mark>paten yang dipakai industri</mark>, dan usahanya membuka <mark>ratusan ribu lapangan kerja</mark>. Bisakah ia menjadi profesor?</blockquote>
+<p class="rv" style="--d:.15s;font-size:1.15em"><b style="color:var(--warn)">Belum.</b> Angka kreditnya belum 850. Yang dihitung adalah poin, bukan besarnya manfaat.</p>
+<p class="src rv" style="--d:.25s">Kasus ilustratif, bukan tokoh tertentu.</p>
+</div>
+<figure class="ph cv rv" style="--d:.2s;margin:0">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d9a02b" stroke-width="1.2" opacity=".55"><circle cx="200" cy="170" r="40"/><circle cx="200" cy="170" r="90"/><circle cx="200" cy="170" r="150"/><circle cx="200" cy="170" r="220"/><circle cx="200" cy="170" r="300"/></g><circle cx="200" cy="170" r="7" fill="#d9a02b"/></svg>
+<img src="img/inovasi.jpg" alt="" onerror="this.remove()">
+<span class="stamp">BELUM MEMENUHI SYARAT</span>
+<ul><li>S3, 10 tahun dosen tetap</li><li>Publikasi ilmiah</li><li>Paten dipakai industri</li><li>Ratusan ribu lapangan kerja</li></ul>
+</figure>
+</div>
+</div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
+.tile{background:var(--night);padding:28px 24px 30px;display:flex;flex-direction:column;gap:8px;transition:background .3s}
+.tile:hover{background:var(--night2)}
+.tile .n{font-family:var(--display);font-size:clamp(3.4rem,7vw,6.4rem);line-height:.95;font-variant-numeric:tabular-nums;color:var(--gold)}
+.tile .n a{text-decoration:none;border-bottom:2px solid rgba(217,160,43,.5)}
+.tile .u{font:500 .7em var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tile p{font-size:.9em;color:#a9b4cc}
+</style>
+<section class="s dark">
+<div class="in">
+<p class="eyebrow rv">Aturan yang berlaku</p>
+<h2 class="rv">Gerbang profesor hari ini adalah <em>waktu</em> dan <em>poin</em></h2>
+<div class="tiles rv" style="--d:.1s">
+<div class="tile"><span class="n"><a href="https://duniadosen.com/informasi/permendiktisaintek-no-52-tahun-2025/" target="_blank" rel="noopener" data-count="10">10</a></span><span class="u">tahun</span><p>Pengalaman sebagai dosen tetap</p></div>
+<div class="tile"><span class="n"><a href="https://duniadosen.com/karir/syarat-pemenuhan-angka-kredit-kumulatif-lk-dan-gb/" target="_blank" rel="noopener" data-count="850">850</a></span><span class="u">angka kredit</span><p>Akumulasi poin (KUM) yang harus terkumpul</p></div>
+<div class="tile"><span class="n"><a href="https://duniadosen.com/informasi/permendiktisaintek-no-52-tahun-2025/" target="_blank" rel="noopener" data-count="45" data-suf="%">45%</a></span><span class="u">minimal</span><p>Porsi poin yang wajib dari penelitian</p></div>
+<div class="tile"><span class="n"><a href="https://duniadosen.com/informasi/permendiktisaintek-no-52-tahun-2025/" target="_blank" rel="noopener" data-count="2">2</a></span><span class="u">publikasi</span><p>Publikasi ilmiah atau karya seni, plus S3 dan uji kompetensi</p></div>
+</div>
+<p class="src rv" style="--d:.2s">Pasal 42 Permendiktisaintek 52/2025 dan juknis Kepmendiktisaintek 39/M/KEP/2026. Besarnya manfaat karya bagi masyarakat tidak menjadi syarat. Ketuk angka untuk membuka sumbernya.</p>
+</div>
+</section>
+
+<style>
+.kum{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media (max-width:860px){.kum{grid-template-columns:1fr}}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,36px);box-shadow:0 20px 50px -30px rgba(15,29,58,.35)}
+.ledger .now{font-family:var(--display);font-size:clamp(3rem,6vw,5rem);line-height:1;font-variant-numeric:tabular-nums}
+.ledger .now small{font:500 .22em var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+.rail{position:relative;height:26px;background:var(--line);border-radius:3px;margin:46px 0 40px}
+.rail .f{position:absolute;inset:0 auto 0 0;width:47.06%;background:var(--ink);border-radius:3px}
+.rail .g{position:absolute;top:0;bottom:0;left:47.06%;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 calc(26.667% - 2px),#fff calc(26.667% - 2px) 26.667%);background-size:100% 100%}
+.rail .t{position:absolute;top:-30px;font:500 .72em var(--mono);white-space:nowrap}
+.rail .l{position:absolute;bottom:-28px;font-size:.72em;color:var(--muted);white-space:nowrap}
+.yrs{display:flex;gap:8px;flex-wrap:wrap}
+.yrs span{font:500 .72em var(--mono);padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);transition:all .3s}
+.yrs span.hit{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.math{overflow-x:auto;padding:8px 0;font-size:1.05em}
+</style>
+<section class="s">
+<div class="in">
+<p class="eyebrow rv">Apa itu KUM</p>
+<h2 class="rv">KUM adalah <em>tabungan poin</em>, dan setorannya dibatasi per tahun</h2>
+<div class="kum">
+<div class="in" style="margin:0;gap:16px">
+<p class="rv">Setiap kegiatan mengajar, meneliti, mengabdi, dan penunjang diberi angka kredit. Jumlah kumulatifnya disebut KUM.</p>
+<p class="rv" style="--d:.08s">Seorang Lektor Kepala paling banyak memperoleh <b class="num"><a href="https://duniadosen.com/karir/kesalahan-dosen-dalam-pemenuhan-angka-kredit-untuk-kenaikan-jabatan-akademik/" target="_blank" rel="noopener">120</a></b> poin per tahun. Angka 120 yang sering disebut adalah batas ini, bukan ambang profesor.</p>
+<p class="rv" style="--d:.16s">Secepat apa pun seseorang berkarya, jenjang terakhir saja menahannya hampir empat tahun.</p>
+<div class="math rv" style="--d:.24s" data-tex="t_{\min}=\dfrac{850-400}{120}=3{,}75\ \text{tahun}">t min = (850 − 400) / 120 = 3,75 tahun</div>
+</div>
+<div class="ledger rv" id="ledger" style="--d:.15s">
+<div class="now"><span id="kumNow">850</span><small>angka kredit</small></div>
+<div class="rail" role="img" aria-label="KUM naik dari 400 ke 850, paling banyak 120 poin per tahun">
+<div class="f"></div><div class="g" id="kumFill" style="width:52.94%"></div>
+<span class="t" style="left:47.06%;transform:translateX(-50%)">400</span><span class="l" style="left:47.06%;transform:translateX(-50%)">Lektor Kepala</span>
+<span class="t" style="right:0">850</span><span class="l" style="right:0">Profesor</span>
+</div>
+<div class="yrs" id="kumYrs"><span>Tahun 1 · 520</span><span>Tahun 2 · 640</span><span>Tahun 3 · 760</span><span>Tahun 3,75 · 850</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.shut{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:stretch}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.pn h3{font:600 .72em var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.door{width:120px;height:150px;position:relative;border:4px solid var(--ink);border-bottom-width:8px;background:linear-gradient(180deg,#fff3cf,#ffe08a);perspective:500px}
+.door i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:rotateY(0deg)}
+.door i::after{content:"";position:absolute;right:12px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.js .door i{transform:rotateY(-72deg);transition:transform 1.1s .5s cubic-bezier(.6,0,.2,1)}
+.js .on .door i{transform:rotateY(0deg)}
+.big{font-family:var(--display);font-size:clamp(2.8rem,5.5vw,4.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.p{background:var(--gold);box-shadow:0 0 0 3px rgba(217,160,43,.25)}
+</style>
+<section class="s" style="padding-top:0">
+<div class="in">
+<p class="eyebrow rv">Pintu yang tertutup</p>
+<h2 class="rv">Tokoh berprestasi luar biasa kini <em>tidak punya jalur</em> sama sekali</h2>
+<div class="shut">
+<div class="pn rv"><div class="door" aria-hidden="true"><i></i></div><h3>Sejak 30 Juni 2026</h3>
+<p>Permendiktisaintek 52/2025 tidak mengatur profesor kehormatan. <a href="https://lldikti16.kemdiktisaintek.go.id/wp-content/uploads/2026/07/Surat_Edaran_Pengangkatan_Profesor_Kehormatan.pdf" target="_blank" rel="noopener">Surat edaran Dirjen Dikti</a> melarang kampus mengangkat yang baru sampai ada aturan teknis.</p>
+<p class="muted">Jalur lama memang tidak mewajibkan Tridarma secara penuh. Yang ikut hilang adalah jalur bagi orang yang sungguh mengajar, meneliti, dan berdampak.</p></div>
+<div class="pn rv" style="--d:.12s"><h3 style="color:var(--gold-ink)">Profesor tetap langka</h3>
+<span class="big num"><a href="https://goodstats.id/infographic/jumlah-pakar-di-indonesia-menurut-bidangnya-4HZG7" target="_blank" rel="noopener" data-count="13519">13.519</a></span>
+<p>profesor aktif dari sekitar <b class="num"><a href="https://data.goodstats.id/statistic/67-profesor-di-indonesia-berjenis-kelamin-laki-laki-XqwSA" target="_blank" rel="noopener">328 ribu</a></b> dosen pada 2025: sekitar 4 dari setiap 100 dosen.</p>
+<div class="dots" id="dots" role="img" aria-label="Seratus titik, empat di antaranya berwarna emas"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+#dunia .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media (max-width:860px){#dunia .head{grid-template-columns:1fr}}
+#dunia .ph{aspect-ratio:16/9}
+.flt{display:flex;gap:8px;flex-wrap:wrap}
+.flt button{font:500 .74rem var(--mono);letter-spacing:.04em;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef1f7;cursor:pointer;transition:all .2s}
+.flt button:hover{border-color:var(--gold)}
+.flt button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.world{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.c{background:var(--night2);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;font-size:.9em;text-decoration:none;transition:transform .25s,border-color .25s,opacity .3s}
+.c:hover{transform:translateY(-6px);border-color:var(--gold)}
+.c.off{opacity:.18;transform:scale(.97)}
+.c .cc{font:500 .7em var(--mono);letter-spacing:.14em;color:#a9b4cc;display:flex;align-items:center;gap:10px}
+.c .fl{width:48px;height:32px;object-fit:cover;border-radius:3px;border:1px solid rgba(255,255,255,.3)}
+.c h3{font-size:1.5em;display:flex;justify-content:space-between;align-items:baseline}
+.c h3::after{content:"\2197";font:400 .7em var(--mono);color:var(--gold);opacity:0;transition:opacity .2s}
+.c:hover h3::after{opacity:1}
+.c p{color:#c3cbdc;max-width:none}
+.chip{align-self:flex-start;font:500 .7em var(--mono);padding:3px 9px;border-radius:99px;background:rgba(26,154,134,.22);color:#7fe0cf}
+.chip.t{background:rgba(255,255,255,.12);color:#d5dcea}
+</style>
+<section class="s dark" id="dunia">
+<div class="in">
+<p class="eyebrow rv">Perbandingan sembilan negara</p>
+<div class="head">
+<h2 class="rv">Di luar negeri, praktik dan dampak punya <em>jalurnya sendiri</em></h2>
+<figure class="ph rv" style="--d:.1s;margin:0"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d9a02b" stroke-width="1" opacity=".5"><path d="M0 150 Q80 60 160 110 T320 50"/><path d="M0 120 Q90 30 170 80 T320 20"/><path d="M0 175 Q70 100 150 140 T320 90"/></g></svg><img src="img/kampus.jpg" alt="" onerror="this.remove()"></figure>
+</div>
+<div class="flt rv" role="group" aria-label="Saring negara"><button type="button" data-f="all" aria-pressed="true">Semua (9)</button><button type="button" data-f="full" aria-pressed="false">Profesor penuh (5)</button><button type="button" data-f="tag" aria-pressed="false">Berpenanda atau khusus (4)</button></div>
+<div class="world">
+<a class="c rv" data-k="full" href="https://www.ucl.ac.uk/human-resources/policies-advice/academic-careers-framework-and-promotions-processes/building-case-academic-promotion" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/gb.png" alt="" onerror="this.remove()">GB</span><h3>Inggris</h3><span class="chip">Profesor penuh</span><p>UCL: promosi lewat portofolio enterprise atau external engagement, setelah lolos ambang pengajaran dan riset.</p></a>
+<a class="c rv" style="--d:.05s" data-k="full" href="https://bht-berlin.de/en/4183" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/de.png" alt="" onerror="this.remove()">DE</span><h3>Jerman</h3><span class="chip">Profesor penuh</span><p>Kampus terapan: doktor dan minimal 5 tahun pengalaman kerja, 3 tahun di luar kampus. Tanpa habilitasi.</p></a>
+<a class="c rv" style="--d:.1s" data-k="full" href="https://vu.nl/en/about-vu/more-about/recognition-and-rewards" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/nl.png" alt="" onerror="this.remove()">NL</span><h3>Belanda</h3><span class="chip">Profesor penuh</span><p>Recognition &amp; Rewards sejak 2019: impact diakui setara pengajaran dan riset.</p></a>
+<a class="c rv" style="--d:.15s" data-k="full" href="https://www.teachingframework.com/resources/UTM.pdf" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/my.png" alt="" onerror="this.remove()">MY</span><h3>Malaysia</h3><span class="chip">Profesor penuh</span><p>UTM: tiga jalur karier, yaitu teaching, research, dan professional practice.</p></a>
+<a class="c rv" style="--d:.2s" data-k="full" href="https://link.springer.com/article/10.1007/s10734-025-01480-6" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/cn.png" alt="" onerror="this.remove()">CN</span><h3>China</h3><span class="chip">Semua jalur</span><p>"Breaking the Five Onlys": dari hitungan paper ke kualitas, inovasi, dan dampak sosial.</p></a>
+<a class="c rv" style="--d:.25s" data-k="tag" href="https://med.stanford.edu/academicaffairshandbook/chapter-5/5-5-professor-of-the-practice/5-5-a-criteria-for-appointment.html" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/us.png" alt="" onerror="this.remove()">US</span><h3>Amerika Serikat</h3><span class="chip t">Berpenanda</span><p>Professor of the Practice (Stanford): praktisi dengan prestasi luar biasa, non-tenure.</p></a>
+<a class="c rv" style="--d:.3s" data-k="tag" href="https://www.comp.nus.edu.sg/disa/recruitment/practice-track" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/sg.png" alt="" onerror="this.remove()">SG</span><h3>Singapura</h3><span class="chip t">Berpenanda</span><p>Practice Track NUS: sekitar 8-12 tahun pengalaman profesional, wajib mengajar, non-tenure.</p></a>
+<a class="c rv" style="--d:.35s" data-k="tag" href="https://www.ajou.ac.kr/_resources/faculty/etc/form_2016_003.pdf" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/kr.png" alt="" onerror="this.remove()">KR</span><h3>Korea Selatan</h3><span class="chip t">Kategori khusus</span><p>Profesor berfokus kerja sama industri: minimal 10 tahun pengalaman industri.</p></a>
+<a class="c rv" style="--d:.4s" data-k="tag" href="https://lkouniv.ac.in/site/writereaddata/siteContent/202606161252305014Prof-practice_160626.pdf" target="_blank" rel="noopener"><span class="cc"><img class="fl" src="flags/in.png" alt="" onerror="this.remove()">IN</span><h3>India</h3><span class="chip t">Berpenanda</span><p>Professor of Practice (UGC 2022): 15 tahun pengalaman, tanpa syarat gelar, maksimal 10% formasi.</p></a>
+</div>
+<p class="src rv">Setiap kartu membuka dokumen sumbernya.</p>
+</div>
+</section>
+
+<style>
+.les{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:0;border-top:2px solid var(--ink)}
+.les li{counter-increment:n;display:grid;grid-template-columns:clamp(60px,9vw,130px) minmax(0,1fr) minmax(0,1.1fr);gap:16px clamp(16px,3vw,40px);padding:clamp(18px,3vh,30px) 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding-left .3s,background .3s}
+.les li:hover{padding-left:14px;background:#fff}
+.les li::before{content:counter(n,decimal-leading-zero);font:400 clamp(1.8rem,4vw,3.4rem) var(--display);color:var(--gold-ink);line-height:1}
+.les b{font:500 clamp(1.15rem,1.9vw,1.6rem)/1.2 var(--display)}
+.les span{color:var(--muted)}
+@media (max-width:760px){.les li{grid-template-columns:52px 1fr}.les span{grid-column:2}}
+</style>
+<section class="s">
+<div class="in">
+<p class="eyebrow rv">Pelajaran</p>
+<h2 class="rv">Empat pola yang <em>berulang</em></h2>
+<ol class="les">
+<li class="rv"><b>Portofolio dinilai panel, bukan dihitung poinnya</b><span>Inggris menilai keseluruhan kasus calon; China resmi meninggalkan penilaian yang hanya berbasis paper.</span></li>
+<li class="rv" style="--d:.06s"><b>Jalur dampak berdiri di samping jalur riset</b><span>Tidak ada negara yang menghapus jalur akademik. Mereka menambah jalur.</span></li>
+<li class="rv" style="--d:.12s"><b>Gelar penuh tetap menuntut akademik</b><span>Inggris mewajibkan ambang pengajaran dan riset; Jerman mewajibkan doktor.</span></li>
+<li class="rv" style="--d:.18s"><b>Tanpa syarat akademik, gelarnya diberi penanda</b><span>AS, Singapura, dan India menamainya "of Practice", non-tenure, dan berbatas.</span></li>
+</ol>
+<p class="rv" style="font-size:1.15em">Usulan ini mengikuti model Inggris dan Jerman: syarat akademik dipertahankan, sehingga gelar penuh dapat dipertanggungjawabkan.</p>
+</div>
+</section>
+
+<style>
+.roads{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(12px,2vw,28px);overflow-x:auto}
+.roads svg{display:block;width:100%;min-width:720px;height:auto}
+.roads text{font-family:var(--body);font-size:13px;fill:var(--ink)}
+.roads .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.roads path.r{fill:none;stroke-width:5;stroke-linecap:round}
+.js .roads path.r{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s .3s cubic-bezier(.5,0,.2,1)}
+.js .roads.on path.r{stroke-dashoffset:0}
+.js .roads path.r.b{transition-delay:1.1s}
+.js .roads .nd{opacity:0;transition:opacity .5s}
+.js .roads.on .nd{opacity:1;transition-delay:calc(var(--i)*.28s + .5s)}
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92em}
+.cmp th,.cmp td{text-align:left;padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font:500 .72em var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cmp thead th:last-child{color:var(--teal);border-top:4px solid var(--teal)}
+.cmp td:last-child{background:var(--teal-soft);font-weight:500}
+.cmp tbody th{font-weight:500;color:var(--muted);width:22%}
+.cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:#f7f9fc}
+.wrap{overflow-x:auto}
+</style>
+<section class="s" id="usulan" style="padding-top:0">
+<div class="in">
+<p class="eyebrow rv">Usulan</p>
+<h2 class="rv">Syarat sama ketatnya, <em>cara menilainya</em> yang berbeda</h2>
+<div class="roads rv" id="roads">
+<svg viewBox="0 0 900 310" role="img" aria-label="Dua jalur dari doktor menuju profesor: keduanya mensyaratkan S3 dan 10 tahun dosen tetap; jalur reguler melewati 850 KUM, jalur Profesor Dampak melewati mengajar, meneliti, dampak, dan panel independen">
+<circle cx="60" cy="155" r="26" fill="#0f1d3a"/><text x="60" y="160" text-anchor="middle" style="fill:#fff;font-weight:600">S3</text><text class="cap" x="60" y="205" text-anchor="middle">Doktor</text><text class="cap" x="60" y="222" text-anchor="middle">10 tahun</text>
+<path class="r" pathLength="1" stroke="#0f1d3a" d="M86 150 C170 60 250 40 330 62 S520 110 620 70 S770 60 815 140"/>
+<path class="r b" pathLength="1" stroke="#1a9a86" d="M86 160 C190 260 300 262 420 250 S700 250 815 170"/>
+<text class="cap" x="250" y="28" style="fill:#0f1d3a">Jalur reguler · tetap</text>
+<text class="cap" x="250" y="300" style="fill:#1a9a86">Jalur Profesor Dampak · baru</text>
+<g class="nd" style="--i:1"><circle cx="330" cy="62" r="9" fill="#fff" stroke="#0f1d3a" stroke-width="4"/><text x="330" y="96" text-anchor="middle">Penelitian min. 45%</text></g>
+<g class="nd" style="--i:2"><circle cx="620" cy="70" r="9" fill="#fff" stroke="#0f1d3a" stroke-width="4"/><text x="620" y="104" text-anchor="middle">850 KUM</text></g>
+<g class="nd" style="--i:4"><circle cx="250" cy="256" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="250" y="238" text-anchor="middle">Mengajar</text></g>
+<g class="nd" style="--i:5"><circle cx="420" cy="250" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="420" y="232" text-anchor="middle">Meneliti</text></g>
+<g class="nd" style="--i:6"><circle cx="570" cy="249" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="570" y="231" text-anchor="middle">Dampak</text></g>
+<g class="nd" style="--i:7"><circle cx="710" cy="240" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="710" y="222" text-anchor="middle">Panel independen</text></g>
+<g class="nd" style="--i:8"><circle cx="835" cy="155" r="34" fill="#d9a02b"/><text x="835" y="160" text-anchor="middle" style="font-weight:600">Profesor</text></g>
+</svg>
+</div>
+<div class="wrap rv"><table class="cmp">
+<thead><tr><th></th><th>Jalur reguler (tetap)</th><th>Jalur Profesor Dampak (baru)</th></tr></thead>
+<tbody>
+<tr><th>Pendidikan</th><td>S3</td><td>S3</td></tr>
+<tr><th>Masa kerja</th><td>10 tahun dosen tetap</td><td>10 tahun dosen tetap</td></tr>
+<tr><th>Angka kredit</th><td>850 KUM, penelitian minimal 45%</td><td>Diganti skor portofolio</td></tr>
+<tr><th>Pengajaran</th><td>Wajib</td><td>Wajib: mengajar dan membimbing</td></tr>
+<tr><th>Penelitian</th><td>Wajib</td><td>Wajib: publikasi ilmiah</td></tr>
+<tr><th>Dampak</th><td>Pelengkap</td><td>Wajib, bobot setara penelitian</td></tr>
+<tr><th>Penilai</th><td>Tim penilai angka kredit</td><td>Panel nasional independen</td></tr>
+</tbody></table></div>
+<p class="rv"><b>Tridarma utuh.</b> Calon yang berdampak besar tetapi tidak mengajar atau tidak punya publikasi tidak dapat menjadi profesor. Ini bukan gelar kehormatan.</p>
+</div>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.w{display:flex;height:70px;border-radius:6px;overflow:hidden}
+.w div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:.8em;line-height:1.2;transition:flex-grow 1s cubic-bezier(.3,.8,.2,1)}
+.w b{font:500 1.6em var(--display);font-variant-numeric:tabular-nums}
+.w .t{background:#3b5184}.w .r{background:#f2f4f7;color:var(--ink)}.w .d{background:var(--gold);color:var(--night)}
+.js .w div{flex-grow:1}.js .on .w .t,.w .t{flex-grow:2}.js .on .w .r,.w .r{flex-grow:4}.js .on .w .d,.w .d{flex-grow:4}
+.js .w div{flex-grow:1}
+.dark .math{color:#eef1f7}
+.ctl{background:var(--night2);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:18px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.9em}
+.ctl output{font:500 1.1em var(--mono);font-variant-numeric:tabular-nums;color:var(--gold)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold);height:28px}
+.pre{display:flex;gap:8px;flex-wrap:wrap}
+.pre button{font:500 .74rem var(--mono);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef1f7;cursor:pointer}
+.pre button:hover{border-color:var(--gold);color:var(--gold)}
+.res{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.res .sc{font:400 clamp(3rem,6vw,4.6rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.res .vd{font:600 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:4px;transition:background .3s}
+.res .vd.ok{background:var(--teal);color:#fff}.res .vd.no{background:var(--warn);color:#fff}
+.res p{flex-basis:100%;font-size:.88em;color:#c3cbdc}
+</style>
+<section class="s dark" id="skor">
+<div class="in">
+<p class="eyebrow rv">Tridarma berbobot</p>
+<h2 class="rv">Dampak dihitung setara penelitian, dan <em>tidak ada darma yang boleh kosong</em></h2>
+<div class="sim">
+<div class="in rv" style="margin:0;gap:22px">
+<div class="w" role="img" aria-label="Bobot: pengajaran 0,2; penelitian 0,4; dampak 0,4"><div class="t"><b>0,2</b>Pengajaran</div><div class="r"><b>0,4</b>Penelitian</div><div class="d"><b>0,4</b>Dampak</div></div>
+<div class="math" data-tex="S=0{,}2\,T+0{,}4\,R+0{,}4\,D">S = 0,2 T + 0,4 R + 0,4 D</div>
+<div class="math" data-tex="\text{lolos}\iff S\ge 75\ \ \text{dan}\ \ \min(T,R,D)\ge 60">lolos bila S ≥ 75 dan min(T, R, D) ≥ 60</div>
+<p class="src">Tiap darma dinilai panel pada skala 0-100. Ambang 75 dan 60 adalah titik awal yang dikalibrasi pada masa uji coba. Dampak dinilai dari skala, atribusi, dan verifikasi pihak ketiga, tanpa satu angka minimum lintas bidang.</p>
+</div>
+<div class="ctl rv" style="--d:.12s">
+<div class="pre" role="group" aria-label="Contoh calon"><button type="button" data-p="65,70,95">Calon A (ilustrasi)</button><button type="button" data-p="40,80,100">Calon B (ilustrasi)</button><button type="button" data-p="85,90,60">Calon C (ilustrasi)</button></div>
+<label for="sT">Pengajaran (T)<output id="oT">65</output><input type="range" id="sT" min="0" max="100" value="65"></label>
+<label for="sR">Penelitian (R)<output id="oR">70</output><input type="range" id="sR" min="0" max="100" value="70"></label>
+<label for="sD">Dampak (D)<output id="oD">95</output><input type="range" id="sD" min="0" max="100" value="95"></label>
+<div class="res" aria-live="polite"><span class="sc" id="sc">79</span><span class="vd ok" id="vd">Lolos</span><p id="why">Skor 79 melewati ambang 75 dan semua darma minimal 60.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.guard{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.gd{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.gd:hover{transform:translateY(-5px);box-shadow:0 18px 40px -24px rgba(15,29,58,.45);border-color:var(--gold)}
+.gd svg{width:38px;height:38px;stroke:var(--gold-ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gd b{font:500 1.25em/1.2 var(--display)}
+.gd span{font-size:.9em;color:var(--muted)}
+</style>
+<section class="s">
+<div class="in">
+<p class="eyebrow rv">Pengaman mutu</p>
+<h2 class="rv">Enam pengaman agar jalur ini <em>bukan jalan pintas</em></h2>
+<div class="guard">
+<div class="gd rv"><svg viewBox="0 0 40 40"><path d="M4 16l16-8 16 8-16 8z"/><path d="M11 20v8c3 3 15 3 18 0v-8"/><path d="M36 16v10"/></svg><b>S3 dan 10 tahun tetap wajib</b><span>Tidak ada jalan pintas kualifikasi maupun masa pengabdian.</span></div>
+<div class="gd rv" style="--d:.06s"><svg viewBox="0 0 40 40"><path d="M6 34V6"/><path d="M6 34h28"/><path d="M12 34V22M20 34V14M28 34V18"/><path d="M4 26h32" stroke-dasharray="3 3"/></svg><b>Ambang minimum per darma</b><span>Skor dampak setinggi apa pun tidak menutupi pengajaran atau penelitian yang kosong.</span></div>
+<div class="gd rv" style="--d:.12s"><svg viewBox="0 0 40 40"><circle cx="12" cy="14" r="4"/><circle cx="28" cy="14" r="4"/><circle cx="20" cy="10" r="4"/><path d="M5 30c0-5 3-8 7-8M35 30c0-5-3-8-7-8M12 32c0-6 3-10 8-10s8 4 8 10"/></svg><b>Panel nasional independen</b><span>Profesor sebidang dari luar kampus pengusul, ditambah pakar industri atau lembaga publik.</span></div>
+<div class="gd rv" style="--d:.18s"><svg viewBox="0 0 40 40"><path d="M10 4h14l8 8v24H10z"/><path d="M24 4v8h8"/><path d="M15 24l4 4 7-8"/></svg><b>Bukti pihak ketiga</b><span>Paten dan lisensi, laporan teraudit, data ketenagakerjaan, naskah peraturan.</span></div>
+<div class="gd rv" style="--d:.24s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 10v10l7 5"/></svg><b>Jeda jabatan publik</b><span>Pejabat negara dan pengurus partai aktif tidak dapat diusulkan selama menjabat.</span></div>
+<div class="gd rv" style="--d:.3s"><svg viewBox="0 0 40 40"><path d="M3 20s6-11 17-11 17 11 17 11-6 11-17 11S3 20 3 20z"/><circle cx="20" cy="20" r="5"/></svg><b>Transparansi dan evaluasi</b><span>Ringkasan portofolio dan nama panel diumumkan; kinerja dievaluasi tiap lima tahun.</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.reg{display:grid;gap:14px}
+.rg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) 40px minmax(0,1.3fr);gap:10px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:6px;padding:18px 22px}
+.rg b{font:500 1.1em var(--display)}
+.rg .o{color:var(--muted);font-size:.9em}
+.rg .a{font:400 1.4em var(--mono);color:var(--gold-ink);text-align:center}
+.rg .n{background:var(--teal-soft);padding:10px 14px;border-radius:4px;font-weight:500;font-size:.92em}
+@media (max-width:820px){.rg{grid-template-columns:1fr}.rg .a{display:none}}
+</style>
+<section class="s" id="regulasi" style="padding-top:0">
+<div class="in">
+<p class="eyebrow rv">Perubahan regulasi</p>
+<h2 class="rv">Cukup di tingkat <em>peraturan menteri</em></h2>
+<div class="reg">
+<div class="rg rv"><b>Permendiktisaintek 52/2025</b><span class="o">Pasal 42: satu jalur profesor</span><span class="a">&rarr;</span><span class="n">Pasal baru setelah Pasal 42 tentang jalur Profesor Dampak</span></div>
+<div class="rg rv" style="--d:.08s"><b>Kepmendiktisaintek 39/M/KEP/2026</b><span class="o">Juknis angka kredit</span><span class="a">&rarr;</span><span class="n">Bab baru: rubrik skor portofolio, patokan dampak per bidang, tata cara panel</span></div>
+<div class="rg rv" style="--d:.16s"><b>Surat edaran 30 Juni 2026</b><span class="o">Pengangkatan kehormatan dihentikan</span><span class="a">&rarr;</span><span class="n">Diperbarui: jalur Profesor Dampak dibuka sebagai penggantinya</span></div>
+</div>
+<p class="src rv">Perlu diperiksa Biro Hukum: apakah kewajiban angka kredit juga diatur peraturan Menteri PANRB tentang jabatan fungsional dosen, dan kesesuaian dengan UU 14/2005 yang mensyaratkan doktor untuk profesor.</p>
+</div>
+</section>
+
+<style>
+#rekomendasi{overflow:hidden}
+#rekomendasi .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16}
+#rekomendasi canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+#rekomendasi .in{position:relative;z-index:2}
+.rec{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rec li{counter-increment:n;background:rgba(19,36,74,.85);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;transition:border-color .25s,transform .25s}
+.rec li:hover{border-color:var(--gold);transform:translateY(-4px)}
+.rec li::before{content:counter(n);font:400 2.2em/1 var(--display);color:var(--gold)}
+.rec b{font:500 1.15em/1.2 var(--display)}
+.rec span{font-size:.88em;color:#c3cbdc}
+.close{font:400 clamp(1.8rem,4.6vw,4rem)/1.1 var(--display);max-width:20ch;text-wrap:balance;border-top:1px solid rgba(255,255,255,.25);padding-top:clamp(24px,4vh,44px);margin-top:clamp(12px,3vh,32px)}
+.close em{color:var(--gold)}
+</style>
+<section class="s dark" id="rekomendasi">
+<img class="bg" src="img/lab.jpg" alt="" onerror="this.remove()">
+<canvas aria-hidden="true"></canvas>
+<div class="in">
+<p class="eyebrow rv">Rekomendasi</p>
+<h2 class="rv">Lima keputusan yang <em>diminta</em></h2>
+<ol class="rec">
+<li class="rv"><b>Tetapkan jalur Profesor Dampak</b><span>Jalur kedua menuju profesor penuh, berdampingan dengan jalur reguler.</span></li>
+<li class="rv" style="--d:.06s"><b>Pertahankan S3, 10 tahun, dan Tridarma utuh</b><span>Bobot dampak 0,4, penelitian 0,4, pengajaran 0,2.</span></li>
+<li class="rv" style="--d:.12s"><b>Bentuk panel nasional independen</b><span>Dengan rubrik dampak: skala, atribusi, verifikasi.</span></li>
+<li class="rv" style="--d:.18s"><b>Uji coba satu tahun</b><span>Di PTN Badan Hukum dengan kuota terbatas, lalu kalibrasi ambang skor.</span></li>
+<li class="rv" style="--d:.24s"><b>Tugaskan Biro Hukum dan Ditjen Dikti</b><span>Menyiapkan rancangan pasal dan bab juknis.</span></li>
+</ol>
+<p class="close rv">Profesor adalah orang yang mengajar, meneliti, dan <em>memberi manfaat nyata bagi rakyat</em>.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var d=document,$=function(q,c){return (c||d).querySelector(q)},$$=function(q,c){return [].slice.call((c||d).querySelectorAll(q))};
+  var fmt=function(n){return Math.round(n).toLocaleString('id-ID')};
+
+  // rumus
+  if(window.katex)$$('[data-tex]').forEach(function(el){try{katex.render(el.getAttribute('data-tex'),el,{displayMode:true,throwOnError:false})}catch(e){}});
+
+  // titik 4 dari 100
+  var dots=$('#dots');for(var i=0;i<100;i++){var o=d.createElement('i');if(i===27||i===48||i===63||i===91)o.className='p';dots.appendChild(o)}
+
+  // simulator skor
+  var sT=$('#sT'),sR=$('#sR'),sD=$('#sD');
+  function calc(){
+    var T=+sT.value,R=+sR.value,D=+sD.value,S=.2*T+.4*R+.4*D,low=[];
+    $('#oT').textContent=T;$('#oR').textContent=R;$('#oD').textContent=D;
+    if(T<60)low.push('pengajaran');if(R<60)low.push('penelitian');if(D<60)low.push('dampak');
+    var ok=S>=75&&!low.length,vd=$('#vd');
+    $('#sc').textContent=S.toLocaleString('id-ID',{maximumFractionDigits:1});
+    vd.textContent=ok?'Lolos':'Gugur';vd.className='vd '+(ok?'ok':'no');
+    var s=S.toLocaleString('id-ID',{maximumFractionDigits:1});
+    $('#why').textContent=ok?('Skor '+s+' melewati ambang 75 dan semua darma minimal 60.'):
+      (low.length?('Gugur karena '+low.join(' dan ')+' di bawah 60'+(S>=75?', walaupun skor total '+s+' sudah di atas 75.':'.')):('Skor '+s+' belum mencapai ambang 75.'));
+  }
+  [sT,sR,sD].forEach(function(x){x.addEventListener('input',calc)});
+  $$('.pre button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-p').split(',');sT.value=v[0];sR.value=v[1];sD.value=v[2];calc()})});
+  calc();
+
+  // saring negara
+  $$('.flt button').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    $$('.flt button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $$('.world .c').forEach(function(c){c.classList.toggle('off',f!=='all'&&c.getAttribute('data-k')!==f)});
+  })});
+
+  // navigasi dan progres
+  var top=$('#top'),prog=$('#prog i'),links=$$('#top nav a'),secs=$$('section.s');
+  links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})})});
+  function onScroll(){
+    var y=window.scrollY||d.documentElement.scrollTop,h=d.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?y/h*100:0)+'%';
+    top.classList.toggle('show',y>window.innerHeight*.6);
+    var cur='';links.forEach(function(a){var t=$(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<window.innerHeight*.45)cur=a.getAttribute('href')});
+    links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')===cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  d.addEventListener('keydown',function(e){
+    var t=e.target;if(t&&t.closest&&t.closest('input,button,a,textarea,select'))return;
+    var dir=(e.key==='PageDown'||e.key==='ArrowRight')?1:(e.key==='PageUp'||e.key==='ArrowLeft')?-1:0;if(!dir)return;
+    e.preventDefault();var idx=0;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=8)idx=k});
+    var n=secs[Math.max(0,Math.min(secs.length-1,idx+dir))];n.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  });
+
+  if(reduce||!('IntersectionObserver' in window))return;
+  d.body.classList.add('js');
+
+  // hitung naik
+  function countUp(el){
+    var to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suf')||'',t0=null,dur=1400;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e)+suf;if(p<1)requestAnimationFrame(step)}
+    el.textContent='0'+suf;requestAnimationFrame(step);
+  }
+  // buku tabungan KUM
+  function runKum(){
+    var fill=$('#kumFill'),now=$('#kumNow'),yrs=$$('#kumYrs span'),t0=null,dur=3600;
+    fill.style.width='0%';now.textContent='400';yrs.forEach(function(y){y.classList.remove('hit')});
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),v=400+450*p;
+      fill.style.width=(52.94*p)+'%';now.textContent=fmt(v);
+      [520,640,760,850].forEach(function(m,k){if(v>=m-.5)yrs[k].classList.add('hit')});
+      if(p<1)requestAnimationFrame(step)}
+    setTimeout(function(){requestAnimationFrame(step)},500);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting)return;var el=en.target;el.classList.add('on');io.unobserve(el);
+    $$('[data-count]',el).forEach(countUp);if(el.id==='ledger')runKum();
+  })},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  // jaring pengaman: apa pun yang sudah di layar saat dimuat langsung tampil
+  setTimeout(function(){$$('.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('on')})},1200);
+
+  // riak dampak di atas titik-titik poin
+  function ripples(cv,opts){
+    var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),rp=[],last=0,run=false,gap=opts.gap;
+    function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    function spawn(x,y){rp.push({x:x,y:y,r:0});if(rp.length>5)rp.shift()}
+    function frame(t){
+      if(!run)return;
+      if(t-last>opts.every){last=t;spawn(W*(.15+Math.random()*.7),H*(.2+Math.random()*.6))}
+      ctx.clearRect(0,0,W,H);
+      var max=Math.max(W,H)*.75;
+      rp.forEach(function(p){p.r+=opts.speed});rp=rp.filter(function(p){return p.r<max});
+      for(var x=gap/2;x<W;x+=gap)for(var y=gap/2;y<H;y+=gap){
+        var a=0;for(var k=0;k<rp.length;k++){var p=rp[k],dx=x-p.x,dy=y-p.y,ds=Math.sqrt(dx*dx+dy*dy),df=Math.abs(ds-p.r);
+          if(df<46){var s=(1-df/46)*(1-p.r/max);if(s>a)a=s}}
+        if(a>.02){ctx.fillStyle='rgba(217,160,43,'+(.15+a*.85)+')';ctx.beginPath();ctx.arc(x,y,1.3+a*2.6,0,6.283);ctx.fill()}
+        else{ctx.fillStyle='rgba(169,180,204,.22)';ctx.fillRect(x-.8,y-.8,1.6,1.6)}
+      }
+      requestAnimationFrame(frame);
+    }
+    size();window.addEventListener('resize',size);
+    cv.parentNode.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();spawn(e.clientX-r.left,e.clientY-r.top)});
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}else if(!v)run=false}).observe(cv);
+    spawn(W*.68,H*.42);
+  }
+  ripples($('#hero canvas'),{gap:26,every:2600,speed:2.2});
+  ripples($('#rekomendasi canvas'),{gap:30,every:3400,speed:1.8});
+})();
+</script>
+</body>
+</html>
