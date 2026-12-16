@@ -53,7 +53,7 @@ p{margin:0;max-width:62ch}
 </style>
 <div id="prog"><i></i></div>
 <header id="top"><b><img src="img/logo.png" alt="" onerror="this.remove()">Profesor Dampak</b>
-<nav><a href="#masalah">Masalah</a><a href="#dunia">Dunia</a><a href="#usulan">Usulan</a><a href="#skor">Skor</a><a href="#regulasi">Regulasi</a><a href="#rekomendasi">Rekomendasi</a></nav></header>
+<nav><a href="#masalah">Masalah</a><a href="#dunia">Dunia</a><a href="#usulan">Usulan</a><a href="#hitung">Cara hitung</a><a href="#regulasi">Regulasi</a><a href="#rekomendasi">Rekomendasi</a></nav></header>
 
 <style>
 #hero{min-height:min(100svh,980px);display:flex;align-items:flex-end;padding-top:clamp(96px,16vh,180px);overflow:hidden;background:var(--night)}
@@ -335,10 +335,10 @@ p{margin:0;max-width:62ch}
 <tbody>
 <tr><th>Pendidikan</th><td>S3</td><td>S3</td></tr>
 <tr><th>Masa kerja</th><td>10 tahun dosen tetap</td><td>10 tahun dosen tetap</td></tr>
-<tr><th>Angka kredit</th><td>850 KUM, penelitian minimal 45%</td><td>Diganti skor portofolio</td></tr>
+<tr><th>Angka kredit</th><td>850 KUM, penelitian minimal 45%</td><td>Diganti tiga nilai dari panel</td></tr>
 <tr><th>Pengajaran</th><td>Wajib</td><td>Wajib: mengajar dan membimbing</td></tr>
 <tr><th>Penelitian</th><td>Wajib</td><td>Wajib: publikasi ilmiah</td></tr>
-<tr><th>Dampak</th><td>Pelengkap</td><td>Wajib, bobot setara penelitian</td></tr>
+<tr><th>Dampak</th><td>Pelengkap</td><td>Wajib, dihitung 40%, setara penelitian</td></tr>
 <tr><th>Penilai</th><td>Tim penilai angka kredit</td><td>Panel nasional independen</td></tr>
 </tbody></table></div>
 <p class="rv"><b>Tridarma utuh.</b> Calon yang berdampak besar tetapi tidak mengajar atau tidak punya publikasi tidak dapat menjadi profesor. Ini bukan gelar kehormatan.</p>
@@ -346,47 +346,121 @@ p{margin:0;max-width:62ch}
 </section>
 
 <style>
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:16px}
+.box.new{border-top:5px solid var(--teal)}.box.old{border-top:5px solid var(--ink)}
+.box h3{font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.15}
+.box .tag{font:600 .68em var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.box.new .tag{color:var(--teal)}
+.st{list-style:none;margin:0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:12px}
+.st li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.st li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 .9em var(--mono)}
+.box.new .st li::before{background:var(--teal)}
+.note{background:var(--paper);border-radius:4px;padding:12px 14px;font-size:.9em}
+.simbox{background:var(--night);color:#eef1f7;border-radius:10px;padding:clamp(20px,3.4vw,44px);display:flex;flex-direction:column;gap:clamp(18px,3vh,28px)}
+.simbox h3{font-size:clamp(1.5rem,2.8vw,2.4rem)}
+.simbox>p{color:#c3cbdc}
 .w{display:flex;height:70px;border-radius:6px;overflow:hidden}
-.w div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:.8em;line-height:1.2;transition:flex-grow 1s cubic-bezier(.3,.8,.2,1)}
+.w div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:.8em;line-height:1.2}
 .w b{font:500 1.6em var(--display);font-variant-numeric:tabular-nums}
-.w .t{background:#3b5184}.w .r{background:#f2f4f7;color:var(--ink)}.w .d{background:var(--gold);color:var(--night)}
-.js .w div{flex-grow:1}.js .on .w .t,.w .t{flex-grow:2}.js .on .w .r,.w .r{flex-grow:4}.js .on .w .d,.w .d{flex-grow:4}
-.js .w div{flex-grow:1}
-.dark .math{color:#eef1f7}
-.ctl{background:var(--night2);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:18px}
-.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.9em}
-.ctl output{font:500 1.1em var(--mono);font-variant-numeric:tabular-nums;color:var(--gold)}
-.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold);height:28px}
+.w .t{flex:2;background:#3b5184}.w .r{flex:4;background:#f2f4f7;color:var(--ink)}.w .d{flex:4;background:var(--gold);color:var(--night)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.ctl{display:flex;flex-direction:column;gap:18px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.ctl output{font:500 1.15em var(--mono);font-variant-numeric:tabular-nums;color:var(--gold)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold);height:30px}
 .pre{display:flex;gap:8px;flex-wrap:wrap}
-.pre button{font:500 .74rem var(--mono);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef1f7;cursor:pointer}
+.pre button{font:500 .78rem var(--body);padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef1f7;cursor:pointer}
 .pre button:hover{border-color:var(--gold);color:var(--gold)}
-.res{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
-.res .sc{font:400 clamp(3rem,6vw,4.6rem)/1 var(--display);font-variant-numeric:tabular-nums}
-.res .vd{font:600 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:4px;transition:background .3s}
-.res .vd.ok{background:var(--teal);color:#fff}.res .vd.no{background:var(--warn);color:#fff}
-.res p{flex-basis:100%;font-size:.88em;color:#c3cbdc}
+.out{background:var(--night2);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;font-variant-numeric:tabular-nums;color:#c3cbdc}
+.row b{font-family:var(--mono);font-weight:500;color:#eef1f7}
+.tot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;margin-top:4px}
+.tot .sc{font:400 clamp(3rem,6vw,4.6rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.tot small{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9b4cc;display:block}
+.vd{font:600 .85rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:4px;margin-left:auto}
+.vd.ok{background:var(--teal);color:#fff}.vd.no{background:var(--warn);color:#fff}
+.ck{display:flex;gap:10px;align-items:center;font-size:.92em}
+.ck::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.ck.no::before{background:var(--warn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.q3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.qc h3{font-size:1.5em}
+.qc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.92em}
+.qc li{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.qc li b{font:500 .9em var(--mono);color:var(--teal)}
+.qc.d{border-top:5px solid var(--gold)}
 </style>
-<section class="s dark" id="skor">
+<section class="s" id="hitung" style="padding-top:0">
 <div class="in">
-<p class="eyebrow rv">Tridarma berbobot</p>
-<h2 class="rv">Dampak dihitung setara penelitian, dan <em>tidak ada darma yang boleh kosong</em></h2>
+<p class="eyebrow rv">Cara menghitung</p>
+<h2 class="rv">Cara lama <em>menabung poin</em>. Cara baru <em>memberi tiga nilai</em>.</h2>
+<div class="duo">
+<div class="box old rv">
+<span class="tag">Cara sekarang</span>
+<h3>Seperti menabung poin</h3>
+<ol class="st">
+<li><span>Setiap kegiatan dosen diberi poin. Makin banyak kegiatan, makin banyak poin.</span></li>
+<li><span>Poin dijumlah dari tahun ke tahun, paling banyak 120 poin per tahun.</span></li>
+<li><span>Jadi profesor kalau tabungannya sudah 850 poin.</span></li>
+</ol>
+<p class="note"><b>Contoh.</b> Satu artikel jurnal internasional yang ditulis berenam hanya memberi <span class="num"><a href="https://penerbitdeepublish.com/karir-akademik/perhitungan-angka-kredit-dosen-terbaru/amp/" target="_blank" rel="noopener">2,8 poin</a></span> untuk seorang penulis anggota.</p>
+<p><b>Kelemahannya:</b> yang dihitung banyaknya kegiatan. Seberapa besar manfaatnya bagi masyarakat tidak ikut dihitung.</p>
+</div>
+<div class="box new rv" style="--d:.12s">
+<span class="tag">Cara usulan</span>
+<h3>Seperti rapor dengan tiga nilai</h3>
+<ol class="st">
+<li><span>Panel ahli memberi nilai 0 sampai 100 untuk tiga hal: <b>mengajar</b>, <b>meneliti</b>, dan <b>dampak</b>.</span></li>
+<li><span>Tiga nilai digabung. Meneliti dan dampak masing-masing dihitung 40%, mengajar 20%.</span></li>
+<li><span>Lolos kalau nilai akhirnya minimal 75 <b>dan</b> tidak ada satu pun nilai di bawah 60.</span></li>
+</ol>
+<p class="note"><b>Artinya.</b> Dampak sebesar apa pun tidak cukup kalau ia tidak mengajar atau tidak meneliti.</p>
+<p><b>Kelebihannya:</b> manfaat bagi masyarakat akhirnya punya nilai sendiri.</p>
+</div>
+</div>
+
+<div class="simbox dark rv">
+<h3>Coba sendiri: geser nilainya, lihat hasilnya</h3>
+<div class="w" role="img" aria-label="Mengajar dihitung 20 persen, meneliti 40 persen, dampak 40 persen"><div class="t"><b>20%</b>Mengajar</div><div class="r"><b>40%</b>Meneliti</div><div class="d"><b>40%</b>Dampak</div></div>
 <div class="sim">
-<div class="in rv" style="margin:0;gap:22px">
-<div class="w" role="img" aria-label="Bobot: pengajaran 0,2; penelitian 0,4; dampak 0,4"><div class="t"><b>0,2</b>Pengajaran</div><div class="r"><b>0,4</b>Penelitian</div><div class="d"><b>0,4</b>Dampak</div></div>
-<div class="math" data-tex="S=0{,}2\,T+0{,}4\,R+0{,}4\,D">S = 0,2 T + 0,4 R + 0,4 D</div>
-<div class="math" data-tex="\text{lolos}\iff S\ge 75\ \ \text{dan}\ \ \min(T,R,D)\ge 60">lolos bila S ≥ 75 dan min(T, R, D) ≥ 60</div>
-<p class="src">Tiap darma dinilai panel pada skala 0-100. Ambang 75 dan 60 adalah titik awal yang dikalibrasi pada masa uji coba. Dampak dinilai dari skala, atribusi, dan verifikasi pihak ketiga, tanpa satu angka minimum lintas bidang.</p>
+<div class="ctl">
+<div class="pre" role="group" aria-label="Contoh calon"><button type="button" data-p="65,70,95">Dampak besar, lengkap</button><button type="button" data-p="40,80,100">Dampak besar, jarang mengajar</button><button type="button" data-p="85,90,60">Akademisi kuat, dampak cukup</button></div>
+<label for="sT">Nilai mengajar<output id="oT">65</output><input type="range" id="sT" min="0" max="100" value="65"></label>
+<label for="sR">Nilai meneliti<output id="oR">70</output><input type="range" id="sR" min="0" max="100" value="70"></label>
+<label for="sD">Nilai dampak<output id="oD">95</output><input type="range" id="sD" min="0" max="100" value="95"></label>
 </div>
-<div class="ctl rv" style="--d:.12s">
-<div class="pre" role="group" aria-label="Contoh calon"><button type="button" data-p="65,70,95">Calon A (ilustrasi)</button><button type="button" data-p="40,80,100">Calon B (ilustrasi)</button><button type="button" data-p="85,90,60">Calon C (ilustrasi)</button></div>
-<label for="sT">Pengajaran (T)<output id="oT">65</output><input type="range" id="sT" min="0" max="100" value="65"></label>
-<label for="sR">Penelitian (R)<output id="oR">70</output><input type="range" id="sR" min="0" max="100" value="70"></label>
-<label for="sD">Dampak (D)<output id="oD">95</output><input type="range" id="sD" min="0" max="100" value="95"></label>
-<div class="res" aria-live="polite"><span class="sc" id="sc">79</span><span class="vd ok" id="vd">Lolos</span><p id="why">Skor 79 melewati ambang 75 dan semua darma minimal 60.</p></div>
+<div class="out" aria-live="polite">
+<div class="row"><span>Mengajar <span id="xT">65</span> &times; 20%</span><b id="bT">13</b></div>
+<div class="row"><span>Meneliti <span id="xR">70</span> &times; 40%</span><b id="bR">28</b></div>
+<div class="row"><span>Dampak <span id="xD">95</span> &times; 40%</span><b id="bD">38</b></div>
+<div class="tot"><div><small>Nilai akhir</small><span class="sc" id="sc">79</span></div><span class="vd ok" id="vd">Lolos</span></div>
+<span class="ck" id="c1">Nilai akhir minimal 75</span>
+<span class="ck" id="c2">Tidak ada nilai di bawah 60</span>
 </div>
 </div>
+<div class="math" data-tex="\text{Nilai akhir}=20\%\times\text{Mengajar}+40\%\times\text{Meneliti}+40\%\times\text{Dampak}">Nilai akhir = 20% × Mengajar + 40% × Meneliti + 40% × Dampak</div>
+<p class="src">Contoh calon di atas ilustrasi. Angka 75 dan 60 adalah titik awal yang disesuaikan pada masa uji coba.</p>
+</div>
+
+<h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem)">Dari mana nilai 0 sampai 100 itu?</h2>
+<p class="rv" style="font-size:1.1em">Untuk tiap hal, panel menjawab tiga pertanyaan. Jawabannya berjenjang dari 0 (tidak ada bukti) sampai 4 (sangat kuat), lalu diubah menjadi nilai 0 sampai 100.</p>
+<div class="q3">
+<div class="qc rv"><h3>Mengajar</h3><ul><li>Seberapa banyak ia mengajar dan membimbing?<b>40%</b></li><li>Seberapa baik menurut mahasiswa dan rekan dosen?<b>30%</b></li><li>Adakah karya untuk pembelajaran, seperti buku ajar?<b>30%</b></li></ul></div>
+<div class="qc rv" style="--d:.08s"><h3>Meneliti</h3><ul><li>Adakah publikasi di jurnal bereputasi?<b>40%</b></li><li>Apakah karyanya dirujuk peneliti lain?<b>30%</b></li><li>Apakah ia memimpin riset dan membimbing doktor?<b>30%</b></li></ul></div>
+<div class="qc d rv" style="--d:.16s"><h3>Dampak</h3><ul><li>Seberapa banyak orang yang merasakan manfaatnya?<b>50%</b></li><li>Seberapa langsung manfaat itu berasal dari ilmunya?<b>30%</b></li><li>Sudah berapa lama manfaat itu bertahan?<b>20%</b></li></ul></div>
+</div>
+<p class="src rv">Dua pengaman: bukti dampak harus bisa dicek pihak ketiga (misalnya sertifikat paten atau laporan teraudit), dan yang dipakai adalah nilai tengah para panelis supaya satu penilai yang terlalu tinggi atau terlalu rendah tidak mengubah hasil. Pertanyaan dan persentasenya adalah usulan awal.</p>
+
+<h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Mengapa cara baru <em>lebih masuk akal</em></h2>
+<ol class="les">
+<li class="rv"><b>Dampak akhirnya dihitung</b><span>Sekarang pengabdian hanya menumpang di penilaian kinerja tahunan. Di cara baru, dampak punya nilai sendiri sebesar 40%.</span></li>
+<li class="rv" style="--d:.06s"><b>Yang dinilai manfaat, bukan banyaknya kegiatan</b><span>Satu karya yang mengubah hidup banyak orang dihargai lebih dari banyak karya yang tidak dipakai siapa pun.</span></li>
+<li class="rv" style="--d:.12s"><b>Tiga-tiganya harus ada</b><span>Tidak ada nilai yang boleh di bawah 60. Dampak besar tidak bisa menutupi mengajar atau meneliti yang kosong.</span></li>
+<li class="rv" style="--d:.18s"><b>Tahun yang luar biasa tidak dipotong</b><span>Sekarang poin dibatasi 120 per tahun. Di cara baru tidak ada batas tahunan, dan kematangan tetap dijaga syarat 10 tahun.</span></li>
+<li class="rv" style="--d:.24s"><b>Tetap bisa diperiksa</b><span>Pertanyaannya tertulis, buktinya dicek pihak ketiga, dan hasil panel diumumkan.</span></li>
+</ol>
 </div>
 </section>
 
@@ -457,7 +531,7 @@ p{margin:0;max-width:62ch}
 <h2 class="rv">Lima keputusan yang <em>diminta</em></h2>
 <ol class="rec">
 <li class="rv"><b>Tetapkan jalur Profesor Dampak</b><span>Jalur kedua menuju profesor penuh, berdampingan dengan jalur reguler.</span></li>
-<li class="rv" style="--d:.06s"><b>Pertahankan S3, 10 tahun, dan Tridarma utuh</b><span>Bobot dampak 0,4, penelitian 0,4, pengajaran 0,2.</span></li>
+<li class="rv" style="--d:.06s"><b>Pertahankan S3, 10 tahun, dan Tridarma utuh</b><span>Dampak 40%, meneliti 40%, mengajar 20%.</span></li>
 <li class="rv" style="--d:.12s"><b>Bentuk panel nasional independen</b><span>Dengan rubrik dampak: skala, atribusi, verifikasi.</span></li>
 <li class="rv" style="--d:.18s"><b>Uji coba satu tahun</b><span>Di PTN Badan Hukum dengan kuota terbatas, lalu kalibrasi ambang skor.</span></li>
 <li class="rv" style="--d:.24s"><b>Tugaskan Biro Hukum dan Ditjen Dikti</b><span>Menyiapkan rancangan pasal dan bab juknis.</span></li>
@@ -481,16 +555,18 @@ p{margin:0;max-width:62ch}
 
   // simulator skor
   var sT=$('#sT'),sR=$('#sR'),sD=$('#sD');
+  function f1(n){return n.toLocaleString('id-ID',{maximumFractionDigits:1})}
   function calc(){
-    var T=+sT.value,R=+sR.value,D=+sD.value,S=.2*T+.4*R+.4*D,low=[];
+    var T=+sT.value,R=+sR.value,D=+sD.value,S=.2*T+.4*R+.4*D;
     $('#oT').textContent=T;$('#oR').textContent=R;$('#oD').textContent=D;
-    if(T<60)low.push('pengajaran');if(R<60)low.push('penelitian');if(D<60)low.push('dampak');
-    var ok=S>=75&&!low.length,vd=$('#vd');
-    $('#sc').textContent=S.toLocaleString('id-ID',{maximumFractionDigits:1});
-    vd.textContent=ok?'Lolos':'Gugur';vd.className='vd '+(ok?'ok':'no');
-    var s=S.toLocaleString('id-ID',{maximumFractionDigits:1});
-    $('#why').textContent=ok?('Skor '+s+' melewati ambang 75 dan semua darma minimal 60.'):
-      (low.length?('Gugur karena '+low.join(' dan ')+' di bawah 60'+(S>=75?', walaupun skor total '+s+' sudah di atas 75.':'.')):('Skor '+s+' belum mencapai ambang 75.'));
+    $('#xT').textContent=T;$('#xR').textContent=R;$('#xD').textContent=D;
+    $('#bT').textContent=f1(.2*T);$('#bR').textContent=f1(.4*R);$('#bD').textContent=f1(.4*D);
+    var a=S>=75,low=[];if(T<60)low.push('mengajar');if(R<60)low.push('meneliti');if(D<60)low.push('dampak');
+    var ok=a&&!low.length,vd=$('#vd');
+    $('#sc').textContent=f1(S);vd.textContent=ok?'Lolos':'Belum lolos';vd.className='vd '+(ok?'ok':'no');
+    var c1=$('#c1'),c2=$('#c2');
+    c1.className='ck'+(a?'':' no');c1.textContent=a?'Nilai akhir minimal 75':'Nilai akhir masih di bawah 75';
+    c2.className='ck'+(low.length?' no':'');c2.textContent=low.length?('Nilai '+low.join(' dan ')+' di bawah 60'):'Tidak ada nilai di bawah 60';
   }
   [sT,sR,sD].forEach(function(x){x.addEventListener('input',calc)});
   $$('.pre button').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-p').split(',');sT.value=v[0];sR.value=v[1];sD.value=v[2];calc()})});
