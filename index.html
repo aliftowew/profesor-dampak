@@ -481,7 +481,7 @@ p{margin:0;max-width:62ch}
 <p>Isi keadaan seorang Lektor Kepala yang sudah lolos gerbang dampak.</p>
 <div class="sim">
 <div class="ctl">
-<label for="gG">Kekurangan poin menuju 850<output id="oG">200</output><input type="range" id="gG" min="0" max="450" step="10" value="200"></label>
+<label for="gG">Poin yang ia miliki sekarang<output id="oG">650</output><input type="range" id="gG" min="400" max="850" step="10" value="650"></label>
 <label for="gD">Poin yang ia hasilkan per tahun<output id="oD">240</output><input type="range" id="gD" min="40" max="400" step="10" value="240"></label>
 <p class="src" style="color:#a9b4cc">Semua jenis poin: mengajar, meneliti, dan dampak.</p>
 </div>
@@ -494,8 +494,8 @@ p{margin:0;max-width:62ch}
 <div class="cmpb n"><small>Jalur Profesor Berdampak, paling cepat</small><span class="v" id="tB"></span><div class="bar"><i id="bB"></i></div></div>
 </div>
 </div>
-<div class="math" data-tex="t_{\text{akademisi}}=\dfrac{\text{kekurangan}}{\min(P,\ 120)}\qquad t_{\text{dampak}}=\dfrac{\text{kekurangan}}{P}">t akademisi = kekurangan / min(P, 120); t dampak = kekurangan / P</div>
-<p class="src">P adalah poin yang dihasilkan per tahun. Hasil 1 tahun atau kurang berarti syarat poin bisa terpenuhi dalam tahun yang sama. Jalur Profesor Berdampak hanya bisa dipakai bila gerbang dampak lolos dan porsinya terpenuhi: dari Lektor Kepala, 90 poin mengajar (20%), 157,5 poin penelitian (35%), dan 202,5 poin dampak (45%). Angka-angka ini ilustrasi.</p>
+<div class="math" data-tex="t_{\text{akademisi}}=\dfrac{850-\text{poin sekarang}}{\min(P,\ 120)}\qquad t_{\text{dampak}}=\dfrac{850-\text{poin sekarang}}{P}">t akademisi = (850 − poin sekarang) / min(P, 120); t dampak = (850 − poin sekarang) / P</div>
+<p class="src">Poin sekarang adalah poin yang sudah dimiliki; Lektor Kepala mulai dari 400. P adalah poin yang dihasilkan per tahun. Hasil 1 tahun atau kurang berarti syarat poin bisa terpenuhi dalam tahun yang sama. Jalur Profesor Berdampak hanya bisa dipakai bila gerbang dampak lolos dan porsinya terpenuhi: dari Lektor Kepala, 90 poin mengajar (20%), 157,5 poin penelitian (35%), dan 202,5 poin dampak (45%). Angka-angka ini ilustrasi.</p>
 </div>
 
 <div class="simbox dark" id="layak" style="margin-top:clamp(20px,4vh,40px)">
@@ -622,11 +622,11 @@ p{margin:0;max-width:62ch}
   var dots=$('#dots');for(var i=0;i<100;i++){var o=d.createElement('i');if(i===27||i===48||i===63||i===91)o.className='p';dots.appendChild(o)}
 
   // simulator skor: waktu tunggu tiap jalur
-  var st={g:200,d:240};
+  var st={g:650,d:240};
   function f1(n){return n.toLocaleString('id-ID',{maximumFractionDigits:1})}
-  function yr(t){return t<=0?'Langsung terpenuhi':f1(t)+' tahun'}
+  function yr(t){return t<=0?'Sudah terpenuhi':f1(t)+' tahun'}
   function calc(){
-    var a=Math.min(st.d,120),tA=st.g/a,tB=st.g/st.d,mx=Math.max(tA,tB,1);
+    var gap=850-st.g,a=Math.min(st.d,120),tA=gap/a,tB=gap/st.d,mx=Math.max(tA,tB,1);
     $('#oG').textContent=st.g;$('#oD').textContent=st.d;$('#rD').textContent=a;$('#rS').textContent=st.d;
     $('#tA').textContent=yr(tA);$('#bA').style.width=(tA/mx*100)+'%';
     $('#tB').textContent=yr(tB);$('#bB').style.width=(tB/mx*100)+'%';
