@@ -387,10 +387,10 @@ p{margin:0;max-width:62ch}
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Apa yang dihitung sebagai <em>poin dampak</em></h2>
 <div class="wrap rv"><table class="cmp">
-<thead><tr><th>Dampak yang terbukti</th><th>Poin</th></tr></thead>
+<thead><tr><th>Dampak yang terbukti</th><th>Skor per tahun</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="2">Dampak sosial: jumlah karyawan, bertahan minimal 10 tahun <span class="tg n">butir baru</span></td></tr>
-<tr><td>50 karyawan atau lebih</td><td>1</td></tr>
+<tr><td>50 karyawan atau lebih</td><td>10</td></tr>
 <tr><td>1.000 karyawan atau lebih</td><td>20</td></tr>
 <tr><td>10.000 karyawan atau lebih</td><td>40</td></tr>
 <tr><td>100.000 karyawan atau lebih</td><td>60</td></tr>
@@ -400,10 +400,12 @@ p{margin:0;max-width:62ch}
 <tr><td>Rp100 miliar atau lebih per tahun</td><td>60</td></tr>
 <tr><td>Rp500 miliar atau lebih per tahun</td><td>80</td></tr>
 <tr><td>Rp1 triliun atau lebih per tahun</td><td>100</td></tr>
-<tr class="grp"><td colspan="2">Dampak inovasi: jumlah paten berskala nasional <span class="tg">nilai dari juknis</span></td></tr>
-<tr><td>Setiap paten nasional yang diterapkan di industri</td><td>40</td></tr>
+<tr class="grp"><td colspan="2">Dampak inovasi: jumlah paten nasional yang diterapkan di industri <span class="tg n">butir baru</span></td></tr>
+<tr><td>1 paten</td><td>10</td></tr>
+<tr><td>5 paten atau lebih</td><td>20</td></tr>
+<tr><td>10 paten atau lebih</td><td>30</td></tr>
 </tbody></table></div>
-<p class="src rv">Poin dampak sosial dan dampak ekonomi masing-masing diberikan satu kali, sesuai tingkat tertinggi yang dicapai. Poin dampak inovasi dihitung per paten, memakai nilai paten nasional yang diterapkan di Tabel 2 juknis (40). Jumlah karyawan dibuktikan data BPJS Ketenagakerjaan, pendapatan dibuktikan laporan keuangan teraudit. Di jalur ini paten dihitung sebagai dampak, bukan penelitian, supaya tidak terhitung dua kali.</p>
+<p class="src rv">Skor berlaku per tahun dan dijumlahkan selama dampaknya berjalan: poin dampak = skor &times; jumlah tahun. Contoh: usaha dengan 50 karyawan selama 10 tahun = 10 &times; 10 = 100 poin; 5 paten nasional yang diterapkan selama 6 tahun = 20 &times; 6 = 120 poin. Tiap tahun memakai tingkat yang dicapai pada tahun itu. Jumlah karyawan dibuktikan data BPJS Ketenagakerjaan, pendapatan dibuktikan laporan keuangan teraudit. Di jalur ini paten dihitung sebagai dampak, bukan penelitian, supaya tidak terhitung dua kali.</p>
 </div>
 </section>
 
@@ -499,16 +501,18 @@ p{margin:0;max-width:62ch}
 <div class="simbox dark" id="layak" style="margin-top:clamp(20px,4vh,40px)">
 <h3>Simulasi kedua: apakah ia bisa jadi profesor?</h3>
 <p>Isi capaian seorang Lektor Kepala (S3, 10 tahun dosen tetap). Simulator memeriksa gerbang dampak, menghitung poinnya, lalu membandingkan dengan Jalur Akademisi.</p>
-<div class="opt" role="group" aria-label="Contoh profil"><button type="button" data-pr="0,12,0,3,15,2,160,100" aria-pressed="true">Pendiri usaha dari patennya</button><button type="button" data-pr="0,6,0,0,0,0,170,100">Enam paten nasional</button><button type="button" data-pr="0,2,0,1,12,1,160,100">Usaha kecil, 50 karyawan</button><button type="button" data-pr="0,0,0,0,0,0,300,150">Akademisi murni</button></div>
+<div class="opt" role="group" aria-label="Contoh profil"><button type="button" data-pr="0,6,0,2,12,1,160,100,8,5" aria-pressed="true">Pendiri usaha dari patennya</button><button type="button" data-pr="0,10,0,0,0,0,170,100,0,7">Sepuluh paten nasional</button><button type="button" data-pr="0,2,0,1,12,1,160,100,2,2">Usaha kecil, 50 karyawan</button><button type="button" data-pr="0,0,0,0,0,0,300,150,0,0">Akademisi murni</button></div>
 <div class="sim">
 <div class="ctl">
 <label for="kPn">Paten nasional diterapkan di industri<output id="oPn"></output><input type="range" id="kPn" min="0" max="30" step="1"></label>
+<label for="kPy">Paten itu diterapkan selama<output id="oPy"></output><input type="range" id="kPy" min="0" max="30" step="1"></label>
 <div class="lab"><span>Karyawan di usaha yang lahir dari keilmuannya</span><output id="oLk"></output><div class="opt" id="kLk"><button type="button" data-v="0">&lt; 50</button><button type="button" data-v="1">50+</button><button type="button" data-v="2">1.000+</button><button type="button" data-v="3">10.000+</button><button type="button" data-v="4">100.000+</button></div></div>
 <label for="kUs">Jumlah karyawan itu bertahan selama<output id="oUs"></output><input type="range" id="kUs" min="0" max="30" step="1"></label>
 <div class="lab"><span>Pendapatan usaha per tahun dari inovasinya</span><output id="oTp"></output><div class="opt" id="kTp"><button type="button" data-v="0">&lt; Rp1 M</button><button type="button" data-v="1">Rp1 M+</button><button type="button" data-v="2">Rp10 M+</button><button type="button" data-v="3">Rp100 M+</button><button type="button" data-v="4">Rp500 M+</button><button type="button" data-v="5">Rp1 T+</button></div></div>
+<label for="kEy">Pendapatan itu tercapai selama<output id="oEy"></output><input type="range" id="kEy" min="0" max="30" step="1"></label>
 <label for="kRs">Poin penelitian sejak Lektor Kepala<output id="oRs"></output><input type="range" id="kRs" min="0" max="450" step="5"></label>
 <label for="kLn">Poin mengajar sejak Lektor Kepala<output id="oLn"></output><input type="range" id="kLn" min="0" max="300" step="5"></label>
-<p class="src" style="color:#a9b4cc">Setiap paten nasional bernilai 40 (Tabel 2 juknis). Dampak sosial bernilai 1 sampai 60 bila bertahan 10 tahun atau lebih; dampak ekonomi 20 sampai 100.</p>
+<p class="src" style="color:#a9b4cc">Poin dampak = skor per tahun &times; jumlah tahun. Skor sosial 10 sampai 60 (dihitung bila bertahan 10 tahun atau lebih), ekonomi 20 sampai 100, inovasi 10 (1 paten), 20 (5 paten), 30 (10 paten).</p>
 </div>
 <div class="out" aria-live="polite">
 <div class="cmpb n"><small>Hasil</small><span class="v" id="kV" style="font-size:clamp(1.5rem,3vw,2.2rem)"></span><span id="kW" style="color:#c3cbdc;font-size:.92em"></span></div>
@@ -531,7 +535,7 @@ p{margin:0;max-width:62ch}
 <div class="row"><span>Paling cepat mencapai 450 poin</span><b id="a2"></b></div>
 </div>
 </div>
-<p class="src">Ilustrasi. Di Jalur Profesor Berdampak, paten dihitung sebagai dampak, bukan penelitian, supaya tidak terhitung dua kali. Dalam praktik poin paten dikalikan porsi penulis (inventor utama 60%). Syarat lain tetap wajib: publikasi, beban kerja, dan uji kompetensi.</p>
+<p class="src">Ilustrasi. Di Jalur Profesor Berdampak, paten dihitung sebagai dampak, bukan penelitian, supaya tidak terhitung dua kali. Di perbandingan Jalur Akademisi, paten memakai nilai Tabel 2 juknis (40 per paten nasional). Syarat lain tetap wajib: publikasi, beban kerja, dan uji kompetensi.</p>
 </div>
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Mengapa dua jalur ini <em>masuk akal</em></h2>
@@ -632,21 +636,21 @@ p{margin:0;max-width:62ch}
   calc();
 
   // simulator kedua: kelayakan
-  var K={pi:0,pn:12,ki:0,lk:3,us:15,tp:2,rs:160,ln:100};
-  var keys=['pi','pn','ki','lk','us','tp','rs','ln'];
-  var sl={pn:'#kPn',us:'#kUs',rs:'#kRs',ln:'#kLn'};
-  var LK=[0,1,20,40,60],LKL=['< 50','50+','1.000+','10.000+','100.000+'],EK=[0,20,40,60,80,100],EKL=['< Rp1 miliar','Rp1 miliar+','Rp10 miliar+','Rp100 miliar+','Rp500 miliar+','Rp1 triliun+'];
+  var K={pi:0,pn:6,ki:0,lk:2,us:12,tp:1,rs:160,ln:100,ey:8,py:5};
+  var keys=['pi','pn','ki','lk','us','tp','rs','ln','ey','py'];
+  var sl={pn:'#kPn',us:'#kUs',rs:'#kRs',ln:'#kLn',ey:'#kEy',py:'#kPy'};
+  var LK=[0,10,20,40,60],LKL=['< 50','50+','1.000+','10.000+','100.000+'],EK=[0,20,40,60,80,100],EKL=['< Rp1 miliar','Rp1 miliar+','Rp10 miliar+','Rp100 miliar+','Rp500 miliar+','Rp1 triliun+'];
   function mark(el,ok,t){el.textContent=t;el.className=ok?'ok':'no'}
   function kcalc(){
     Object.keys(sl).forEach(function(k){$(sl[k]).value=K[k]});
     $('#oPn').textContent=K.pn;
-    $('#oLk').textContent=LKL[K.lk];$('#oUs').textContent=K.us+' tahun';$('#oTp').textContent=EKL[K.tp];
+    $('#oLk').textContent=LKL[K.lk];$('#oUs').textContent=K.us+' tahun';$('#oEy').textContent=K.ey+' tahun';$('#oPy').textContent=K.py+' tahun';$('#oTp').textContent=EKL[K.tp];
     $('#oRs').textContent=K.rs;$('#oLn').textContent=K.ln;
     $$('#kLk button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.lk?'true':'false')});
     $$('#kTp button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.tp?'true':'false')});
     var g1=K.lk>=1&&K.us>=10,g2=K.tp>=1,g3=K.pn>=1,gate=g1||g2||g3;
     mark($('#g1'),g1,g1?'Lolos':'Belum');mark($('#g2'),g2,g2?'Lolos':'Belum');mark($('#g3'),g3,g3?'Lolos':'Belum');
-    var lkp=K.us>=10?LK[K.lk]:0,dmp=K.pn*40+lkp+EK[K.tp],tot=dmp+K.rs+K.ln;
+    var lkp=K.us>=10?LK[K.lk]*K.us:0,pnp=(K.pn>=10?30:K.pn>=5?20:K.pn>=1?10:0)*K.py,dmp=pnp+lkp+EK[K.tp]*K.ey,tot=dmp+K.rs+K.ln;
     mark($('#p0'),K.ln>=90,fmt(K.ln));mark($('#p1'),dmp>=202.5,fmt(dmp));mark($('#p2'),K.rs>=157.5,fmt(K.rs));mark($('#p3'),tot>=450,fmt(tot));
     $('#kB').style.width=Math.min(100,tot/450*100)+'%';
     var why=[];
