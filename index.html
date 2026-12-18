@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jalur Profesor Berdampak</title>
+<title>Profesor Berdampak</title>
 <meta name="claude:search" content="Situs presentasi gulir vertikal berbahasa Indonesia tentang usulan dua jalur menuju profesor: Jalur Akademisi yang tidak berubah dan Jalur Profesor Berdampak. Pembaca menggulir melewati animasi riak, angka syarat profesor, perbandingan sembilan negara, diagram dua jalur, tiga pintu gerbang dampak, tabel poin dampak, dan simulator waktu tunggu dengan dua penggeser. Tampilannya biru tua dan emas dengan foto. Juga bisa disebut policy brief interaktif atau scrollytelling kebijakan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -344,7 +344,7 @@ p{margin:0;max-width:62ch}
 <p class="eyebrow rv" style="margin-top:clamp(20px,5vh,56px)">Usulan</p>
 <h2 class="rv">Dua jalur menuju profesor. <em>Yang lama tidak disentuh.</em></h2>
 <div class="roads rv" id="roads">
-<svg viewBox="0 0 900 320" role="img" aria-label="Dua jalur dari Lektor Kepala menuju profesor. Jalur Akademisi: penelitian minimal 45 persen dan batas 120 poin per tahun. Jalur Profesor Berdampak: gerbang dampak, penelitian minimal 30 persen, dampak minimal 30 persen, poin dampak tanpa batas tahunan. Keduanya butuh 850 poin.">
+<svg viewBox="0 0 900 320" role="img" aria-label="Dua jalur dari Lektor Kepala menuju profesor. Jalur Akademisi: penelitian minimal 45 persen dan batas 120 poin per tahun. Jalur Profesor Berdampak: gerbang dampak, penelitian minimal 30 persen, dampak minimal 30 persen, tanpa batas poin per tahun. Keduanya butuh 850 poin.">
 <circle cx="62" cy="160" r="30" fill="#0f1d3a"/><text x="62" y="156" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:11px">Lektor</text><text x="62" y="170" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:11px">Kepala</text><text class="cap" x="62" y="212" text-anchor="middle">S3 · 10 tahun</text>
 <path class="r" pathLength="1" stroke="#0f1d3a" d="M92 152 C170 60 250 42 330 62 S520 108 620 70 S770 62 808 142"/>
 <path class="r b" pathLength="1" stroke="#1a9a86" d="M92 168 C190 268 300 270 420 258 S700 256 808 178"/>
@@ -355,7 +355,7 @@ p{margin:0;max-width:62ch}
 <g class="nd" style="--i:4"><circle cx="230" cy="262" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="230" y="244" text-anchor="middle">Gerbang dampak</text></g>
 <g class="nd" style="--i:5"><circle cx="400" cy="260" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="400" y="242" text-anchor="middle">Penelitian min. 30%</text></g>
 <g class="nd" style="--i:6"><circle cx="560" cy="257" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="560" y="239" text-anchor="middle">Dampak min. 30%</text></g>
-<g class="nd" style="--i:7"><circle cx="705" cy="246" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="690" y="228" text-anchor="middle">Poin dampak tanpa batas tahunan</text></g>
+<g class="nd" style="--i:7"><circle cx="705" cy="246" r="9" fill="#fff" stroke="#1a9a86" stroke-width="4"/><text x="700" y="228" text-anchor="middle">Tanpa batas tahunan</text></g>
 <g class="nd" style="--i:8"><circle cx="838" cy="160" r="36" fill="#d9a02b"/><text x="838" y="156" text-anchor="middle" style="font-weight:600;font-size:12px">850 poin</text><text x="838" y="172" text-anchor="middle" style="font-weight:600;font-size:12px">Profesor</text></g>
 </svg>
 </div>
@@ -367,7 +367,7 @@ p{margin:0;max-width:62ch}
 <tr><th>Cara menghitung poin</th><td>Tabel juknis</td><td>Tabel juknis yang sama, ditambah satu butir lapangan kerja</td></tr>
 <tr><th>Porsi wajib penelitian</th><td>Minimal 45%</td><td>Minimal 30%</td></tr>
 <tr><th>Porsi wajib dampak</th><td>Tidak ada</td><td>Minimal 30%</td></tr>
-<tr><th>Batas tahunan</th><td>120 untuk semua poin</td><td>120 untuk mengajar dan meneliti; poin dampak tidak dibatasi</td></tr>
+<tr><th>Batas tahunan</th><td>120 untuk semua poin</td><td>Tidak ada</td></tr>
 <tr><th>Syarat masuk jalur</th><td>Tidak ada</td><td>Harus lolos gerbang dampak</td></tr>
 <tr><th>Publikasi, beban kerja, uji kompetensi</th><td>Wajib</td><td>Wajib</td></tr>
 <tr><th>Gelar</th><td>Profesor</td><td>Profesor</td></tr>
@@ -467,21 +467,20 @@ p{margin:0;max-width:62ch}
 <div class="sim">
 <div class="ctl">
 <label for="gG">Kekurangan poin menuju 850<output id="oG">200</output><input type="range" id="gG" min="0" max="450" step="10" value="200"></label>
-<label for="gD">Poin dampak yang terbukti<output id="oD">140</output><input type="range" id="gD" min="0" max="300" step="10" value="140"></label>
-<p class="src" style="color:#a9b4cc">Contoh 140 poin: dua paten nasional yang dipakai industri (2 &times; 40) ditambah lapangan kerja 100.000 orang (60).</p>
+<label for="gD">Poin yang ia hasilkan per tahun<output id="oD">240</output><input type="range" id="gD" min="40" max="400" step="10" value="240"></label>
+<p class="src" style="color:#a9b4cc">Semua jenis poin: mengajar, meneliti, dan dampak.</p>
 </div>
 <div class="out" aria-live="polite">
 <div class="cmpb"><small>Jalur Akademisi, paling cepat</small><span class="v" id="tA"></span><div class="bar"><i id="bA"></i></div></div>
 <div class="hr"></div>
-<span class="ck" id="c1"></span>
-<div class="row"><span>Poin dampak, diakui tanpa batas tahunan</span><b id="rD"></b></div>
-<div class="row"><span>Sisa kekurangan, diisi poin biasa (120 per tahun)</span><b id="rS"></b></div>
+<div class="row"><span>Diakui per tahun di Jalur Akademisi (paling banyak 120)</span><b id="rD"></b></div>
+<div class="row"><span>Diakui per tahun di Jalur Profesor Berdampak (semuanya)</span><b id="rS"></b></div>
 <div class="hr"></div>
 <div class="cmpb n"><small>Jalur Profesor Berdampak, paling cepat</small><span class="v" id="tB"></span><div class="bar"><i id="bB"></i></div></div>
 </div>
 </div>
-<div class="math" data-tex="t_{\text{akademisi}}=\dfrac{\text{kekurangan}}{120}\qquad t_{\text{dampak}}=\dfrac{\max(0,\ \text{kekurangan}-\text{poin dampak})}{120}">t akademisi = kekurangan / 120; t dampak = max(0, kekurangan − poin dampak) / 120</div>
-<p class="src">"Paling cepat" berarti jatah 120 poin biasa terisi penuh tiap tahun. Jalur Profesor Berdampak hanya bisa dipakai bila poin dampak mencapai 135 (30% dari 450) dan porsi penelitian 135 poin juga terpenuhi. Angka-angka ini ilustrasi.</p>
+<div class="math" data-tex="t_{\text{akademisi}}=\dfrac{\text{kekurangan}}{\min(P,\ 120)}\qquad t_{\text{dampak}}=\dfrac{\text{kekurangan}}{P}">t akademisi = kekurangan / min(P, 120); t dampak = kekurangan / P</div>
+<p class="src">P adalah poin yang dihasilkan per tahun. Hasil 1 tahun atau kurang berarti syarat poin bisa terpenuhi dalam tahun yang sama. Jalur Profesor Berdampak hanya bisa dipakai bila gerbang dampak lolos dan porsi wajibnya terpenuhi: dari Lektor Kepala, minimal 135 poin penelitian dan 135 poin dampak. Angka-angka ini ilustrasi.</p>
 </div>
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Mengapa dua jalur ini <em>masuk akal</em></h2>
@@ -489,7 +488,7 @@ p{margin:0;max-width:62ch}
 <li class="rv"><b>Tidak ada yang dirugikan</b><span>Jalur Akademisi tidak berubah sedikit pun. Dosen yang memilih jalur lama tidak merasakan perbedaan apa pun.</span></li>
 <li class="rv" style="--d:.06s"><b>Tridarma tetap utuh</b><span>Mengajar, meneliti, dan mengabdi tetap dihitung dengan tabel juknis yang sama. Yang berbeda hanya penekanannya.</span></li>
 <li class="rv" style="--d:.12s"><b>Gerbangnya sulit dan terukur</b><span>Seribu pekerja selama sepuluh tahun, atau paten yang dipakai industri nasional lima tahun, tidak bisa dicapai dengan kejar poin.</span></li>
-<li class="rv" style="--d:.18s"><b>Batas tahunan tetap menjaga kegiatan rutin</b><span>Mengajar dan meneliti tetap dibatasi 120 per tahun. Hanya dampak yang dibangun bertahun-tahun yang diakui penuh.</span></li>
+<li class="rv" style="--d:.18s"><b>Gerbang menggantikan batas tahunan</b><span>Batas tahunan ada untuk menahan kejar poin. Di jalur ini penahannya lebih berat: gerbang yang butuh sepuluh tahun dan porsi wajib penelitian serta dampak.</span></li>
 <li class="rv" style="--d:.24s"><b>Sejalan dengan negara pembanding</b><span>Inggris, Jerman, dan Malaysia sama-sama menyediakan jalur terpisah untuk praktik dan dampak, tanpa menghapus jalur akademik.</span></li>
 </ol>
 </div>
@@ -517,7 +516,7 @@ p{margin:0;max-width:62ch}
 <div class="reg">
 <div class="rg rv"><b>Permendiktisaintek 52/2025</b><span class="o">Pasal 42: satu jalur, penelitian minimal 45%</span><span class="a">&rarr;</span><span class="n">Tambah pasal: Jalur Profesor Berdampak, dengan gerbang dan porsi 30% penelitian, 30% dampak</span></div>
 <div class="rg rv" style="--d:.08s"><b>Tabel 2 juknis 39/M/KEP/2026</b><span class="o">Paten dan karya inovatif sudah ada; lapangan kerja belum</span><span class="a">&rarr;</span><span class="n">Tambah satu butir: poin lapangan kerja</span></div>
-<div class="rg rv" style="--d:.16s"><b>Tabel 27 juknis (batas tahunan)</b><span class="o">Semua poin dibatasi, 120 untuk Lektor Kepala</span><span class="a">&rarr;</span><span class="n">Tambah satu ayat: di Jalur Profesor Berdampak, poin dampak diakui di luar batas tahunan</span></div>
+<div class="rg rv" style="--d:.16s"><b>Tabel 27 juknis (batas tahunan)</b><span class="o">Semua poin dibatasi, 120 untuk Lektor Kepala</span><span class="a">&rarr;</span><span class="n">Tambah satu ayat: batas tahunan tidak berlaku di Jalur Profesor Berdampak</span></div>
 </div>
 <p class="src rv">Perlu diperiksa Biro Hukum: apakah porsi penelitian dan batas tahunan juga diatur peraturan Menteri PANRB tentang jabatan fungsional dosen. Bila ya, perlu harmonisasi lintas kementerian.</p>
 </div>
@@ -547,7 +546,7 @@ p{margin:0;max-width:62ch}
 <li class="rv"><b>Tetapkan dua jalur</b><span>Jalur Akademisi tanpa perubahan, dan Jalur Profesor Berdampak sebagai tambahan.</span></li>
 <li class="rv" style="--d:.06s"><b>Pasang gerbang dampak</b><span>Tiga pintu: usaha, teknologi, kebijakan, dengan ambang yang sulit.</span></li>
 <li class="rv" style="--d:.12s"><b>Ubah porsi di jalur baru</b><span>Penelitian minimal 30%, dampak minimal 30%.</span></li>
-<li class="rv" style="--d:.18s"><b>Akui poin dampak tanpa batas tahunan</b><span>Mengajar dan meneliti tetap dibatasi 120 per tahun.</span></li>
+<li class="rv" style="--d:.18s"><b>Tiadakan batas tahunan di jalur baru</b><span>Gerbang dampak dan porsi wajib menjadi penahannya.</span></li>
 <li class="rv" style="--d:.24s"><b>Tugaskan Biro Hukum dan Ditjen Dikti</b><span>Menyiapkan pasal dan butir tambahan, serta cek harmonisasi.</span></li>
 </ol>
 <p class="close rv">Profesor adalah orang yang mengajar, meneliti, dan <em>memberi manfaat nyata bagi rakyat</em>.</p>
@@ -568,15 +567,14 @@ p{margin:0;max-width:62ch}
   var dots=$('#dots');for(var i=0;i<100;i++){var o=d.createElement('i');if(i===27||i===48||i===63||i===91)o.className='p';dots.appendChild(o)}
 
   // simulator skor: waktu tunggu tiap jalur
-  var st={g:200,d:140};
+  var st={g:200,d:240};
   function f1(n){return n.toLocaleString('id-ID',{maximumFractionDigits:1})}
   function yr(t){return t<=0?'Langsung terpenuhi':f1(t)+' tahun'}
   function calc(){
-    var ok=st.d>=135,sisa=Math.max(0,st.g-st.d),tA=st.g/120,tB=sisa/120,mx=450/120,c1=$('#c1');
-    $('#oG').textContent=st.g;$('#oD').textContent=st.d;$('#rD').textContent=st.d;$('#rS').textContent=ok?sisa:'-';
+    var a=Math.min(st.d,120),tA=st.g/a,tB=st.g/st.d,mx=Math.max(tA,tB,1);
+    $('#oG').textContent=st.g;$('#oD').textContent=st.d;$('#rD').textContent=a;$('#rS').textContent=st.d;
     $('#tA').textContent=yr(tA);$('#bA').style.width=(tA/mx*100)+'%';
-    c1.className='ck'+(ok?'':' no');c1.textContent=ok?'Porsi dampak minimal 135 poin terpenuhi':'Poin dampak belum 135, jalur ini belum bisa dipakai';
-    $('#tB').textContent=ok?yr(tB):'Belum memenuhi syarat';$('#bB').style.width=(ok?tB/mx*100:0)+'%';
+    $('#tB').textContent=yr(tB);$('#bB').style.width=(tB/mx*100)+'%';
   }
   $('#gG').addEventListener('input',function(e){st.g=+e.target.value;calc()});
   $('#gD').addEventListener('input',function(e){st.d=+e.target.value;calc()});
