@@ -381,9 +381,9 @@ p{margin:0;max-width:62ch}
 <div class="guard">
 <div class="gd rv"><svg viewBox="0 0 40 40"><circle cx="14" cy="13" r="5"/><circle cx="27" cy="13" r="5"/><path d="M4 34c0-6 4.5-10 10-10s10 4 10 10M17 34c0-6 4.5-10 10-10s9 4 9 10"/></svg><b>Dampak sosial</b><span>Usaha yang lahir dari keilmuannya mempekerjakan <mark>1.000 karyawan atau lebih</mark> selama <mark>minimal 10 tahun</mark>.</span></div>
 <div class="gd rv" style="--d:.08s"><svg viewBox="0 0 40 40"><path d="M5 35h30"/><path d="M9 35V24h6v11M17 35V17h6v18M25 35V9h6v26"/></svg><b>Dampak ekonomi</b><span>Inovasinya menghasilkan pendapatan usaha <mark>minimal Rp1 miliar per tahun</mark>, dibuktikan laporan keuangan teraudit.</span></div>
-<div class="gd rv" style="--d:.16s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></svg><b>Dampak inovasi</b><span>Memiliki <mark>minimal 5 paten</mark> yang sudah <mark>diterapkan di industri</mark>.</span></div>
+<div class="gd rv" style="--d:.16s"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M31.3 8.7l-4.2 4.2M12.9 27.1l-4.2 4.2"/></svg><b>Dampak inovasi</b><span>Minimal <mark>memiliki paten</mark>. Jumlah patennya dihitung di <mark>poin dampak</mark>: makin banyak paten, makin besar poinnya.</span></div>
 </div>
-<p class="src rv">Ambang 1.000 karyawan selama 10 tahun, Rp1 miliar per tahun, dan 5 paten adalah usulan awal. Sebelum ditetapkan, sebaiknya dihitung dulu berapa dosen yang kira-kira lolos tiap pintu, supaya gerbangnya terbukti berlaku umum.</p>
+<p class="src rv">Ambang 1.000 karyawan selama 10 tahun, Rp1 miliar per tahun, dan kepemilikan paten adalah usulan awal. Sebelum ditetapkan, sebaiknya dihitung dulu berapa dosen yang kira-kira lolos tiap pintu, supaya gerbangnya terbukti berlaku umum.</p>
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Apa yang dihitung sebagai <em>poin dampak</em></h2>
 <div class="wrap rv"><table class="cmp">
@@ -517,7 +517,7 @@ p{margin:0;max-width:62ch}
 <small class="kh">Gerbang dampak (cukup satu pintu)</small>
 <div class="row gt"><span>Dampak sosial: 1.000+ karyawan, 10 tahun+</span><b id="g1"></b></div>
 <div class="row gt"><span>Dampak ekonomi: pendapatan Rp1 miliar+ per tahun</span><b id="g2"></b></div>
-<div class="row gt"><span>Dampak inovasi: 5 paten+ diterapkan</span><b id="g3"></b></div>
+<div class="row gt"><span>Dampak inovasi: memiliki paten</span><b id="g3"></b></div>
 <div class="hr"></div>
 <small class="kh">Poin menuju profesor (perlu 450 dari Lektor Kepala)</small>
 <div class="row gt"><span>Poin mengajar (20% = 90)</span><b id="p0"></b></div>
@@ -539,7 +539,7 @@ p{margin:0;max-width:62ch}
 <ol class="les">
 <li class="rv"><b>Tidak ada yang dirugikan</b><span>Jalur Akademisi tidak berubah sedikit pun. Dosen yang memilih jalur lama tidak merasakan perbedaan apa pun.</span></li>
 <li class="rv" style="--d:.06s"><b>Tridarma tetap utuh</b><span>Mengajar, meneliti, dan mengabdi tetap dihitung dengan tabel juknis yang sama. Yang berbeda hanya penekanannya.</span></li>
-<li class="rv" style="--d:.12s"><b>Gerbangnya sulit dan terukur</b><span>Seribu karyawan selama sepuluh tahun, pendapatan miliaran rupiah per tahun, atau lima paten yang diterapkan di industri, tidak bisa dicapai dengan kejar poin.</span></li>
+<li class="rv" style="--d:.12s"><b>Gerbangnya sulit dan terukur</b><span>Seribu karyawan selama sepuluh tahun atau pendapatan miliaran rupiah per tahun tidak bisa dicapai dengan kejar poin. Paten pun baru dihitung bila diterapkan di industri.</span></li>
 <li class="rv" style="--d:.18s"><b>Gerbang menggantikan batas tahunan</b><span>Batas tahunan ada untuk menahan kejar poin. Di jalur ini penahannya lebih berat: gerbang yang butuh sepuluh tahun dan porsi wajib penelitian serta dampak.</span></li>
 <li class="rv" style="--d:.24s"><b>Sejalan dengan negara pembanding</b><span>Inggris, Jerman, dan Malaysia sama-sama menyediakan jalur terpisah untuk praktik dan dampak, tanpa menghapus jalur akademik.</span></li>
 </ol>
@@ -645,7 +645,7 @@ p{margin:0;max-width:62ch}
     $('#oRs').textContent=K.rs;$('#oLn').textContent=K.ln;
     $$('#kLk button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.lk?'true':'false')});
     $$('#kTp button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.tp?'true':'false')});
-    var g1=K.lk>=1&&K.us>=10,g2=K.tp>=1,g3=(K.pi+K.pn)>=5,gate=g1||g2||g3;
+    var g1=K.lk>=1&&K.us>=10,g2=K.tp>=1,g3=(K.pi+K.pn)>=1,gate=g1||g2||g3;
     mark($('#g1'),g1,g1?'Lolos':'Belum');mark($('#g2'),g2,g2?'Lolos':'Belum');mark($('#g3'),g3,g3?'Lolos':'Belum');
     var lkp=K.us>=10?LK[K.lk]:0,dmp=K.pi*60+K.pn*40+K.ki*40+lkp+LK[K.tp],tot=dmp+K.rs+K.ln;
     mark($('#p0'),K.ln>=90,fmt(K.ln));mark($('#p1'),dmp>=202.5,fmt(dmp));mark($('#p2'),K.rs>=157.5,fmt(K.rs));mark($('#p3'),tot>=450,fmt(tot));
