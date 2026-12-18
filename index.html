@@ -422,6 +422,9 @@ p{margin:0;max-width:62ch}
 .row{display:grid;grid-template-columns:1fr auto;gap:12px;font-variant-numeric:tabular-nums;color:#c3cbdc;font-size:.92em}
 .row b{font-family:var(--mono);font-weight:500;color:#eef1f7}
 .hr{border-top:1px solid rgba(255,255,255,.2)}
+.kh{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9b4cc}
+.gt b.ok{color:#7fe0cf}.gt b.no{color:#f0a38a}
+
 .guard{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .gd{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s,border-color .25s}
 .gd:hover{transform:translateY(-5px);box-shadow:0 18px 40px -24px rgba(15,29,58,.45);border-color:var(--gold)}
@@ -481,6 +484,46 @@ p{margin:0;max-width:62ch}
 </div>
 <div class="math" data-tex="t_{\text{akademisi}}=\dfrac{\text{kekurangan}}{\min(P,\ 120)}\qquad t_{\text{dampak}}=\dfrac{\text{kekurangan}}{P}">t akademisi = kekurangan / min(P, 120); t dampak = kekurangan / P</div>
 <p class="src">P adalah poin yang dihasilkan per tahun. Hasil 1 tahun atau kurang berarti syarat poin bisa terpenuhi dalam tahun yang sama. Jalur Profesor Berdampak hanya bisa dipakai bila gerbang dampak lolos dan porsi wajibnya terpenuhi: dari Lektor Kepala, minimal 135 poin penelitian dan 135 poin dampak. Angka-angka ini ilustrasi.</p>
+</div>
+
+<div class="simbox dark" id="layak" style="margin-top:clamp(20px,4vh,40px)">
+<h3>Simulasi kedua: apakah ia bisa jadi profesor?</h3>
+<p>Isi capaian seorang Lektor Kepala (S3, 10 tahun dosen tetap). Simulator memeriksa gerbang dampak, menghitung poinnya, lalu membandingkan dengan Jalur Akademisi.</p>
+<div class="opt" role="group" aria-label="Contoh profil"><button type="button" data-pr="0,12,2,2,15,8,0,140,60" aria-pressed="true">Pendiri usaha dari patennya</button><button type="button" data-pr="2,5,0,0,0,3,0,150,80">Banyak paten, belum lama dipakai</button><button type="button" data-pr="0,0,0,0,0,0,0,300,150">Akademisi murni</button><button type="button" data-pr="0,4,2,0,0,2,1,170,60">Karyanya jadi kebijakan</button></div>
+<div class="sim">
+<div class="ctl">
+<label for="kPi">Paten internasional dipakai industri<output id="oPi"></output><input type="range" id="kPi" min="0" max="10" step="1"></label>
+<label for="kPn">Paten nasional dipakai industri<output id="oPn"></output><input type="range" id="kPn" min="0" max="20" step="1"></label>
+<label for="kKi">Karya inovatif berdampak<output id="oKi"></output><input type="range" id="kKi" min="0" max="10" step="1"></label>
+<div class="lab"><span>Lapangan kerja dari usaha yang lahir dari keilmuannya</span><output id="oLk"></output><div class="opt" id="kLk"><button type="button" data-v="0">&lt; 1.000</button><button type="button" data-v="1">1.000+</button><button type="button" data-v="2">10.000+</button><button type="button" data-v="3">100.000+</button></div></div>
+<label for="kUs">Usaha itu sudah berdiri<output id="oUs"></output><input type="range" id="kUs" min="0" max="30" step="1"></label>
+<label for="kTp">Paten dipakai industri nasional berturut-turut<output id="oTp"></output><input type="range" id="kTp" min="0" max="20" step="1"></label>
+<div class="lab"><span>Karyanya jadi kebijakan nasional, berlaku 5 tahun atau lebih</span><output id="oKb"></output><div class="opt" id="kKb"><button type="button" data-v="0">Tidak</button><button type="button" data-v="1">Ya</button></div></div>
+<label for="kRs">Poin penelitian sejak Lektor Kepala<output id="oRs"></output><input type="range" id="kRs" min="0" max="450" step="5"></label>
+<label for="kLn">Poin mengajar dan lainnya<output id="oLn"></output><input type="range" id="kLn" min="0" max="300" step="5"></label>
+<p class="src" style="color:#a9b4cc">Paten dan karya inovatif memakai poin maksimal Tabel 2 juknis (60, 40, 40). Lapangan kerja memakai butir baru (20, 40, 60).</p>
+</div>
+<div class="out" aria-live="polite">
+<div class="cmpb n"><small>Hasil</small><span class="v" id="kV" style="font-size:clamp(1.5rem,3vw,2.2rem)"></span><span id="kW" style="color:#c3cbdc;font-size:.92em"></span></div>
+<div class="hr"></div>
+<small class="kh">Gerbang dampak (cukup satu pintu)</small>
+<div class="row gt"><span>Pintu usaha: 1.000+ pekerja, berdiri 10 tahun+</span><b id="g1"></b></div>
+<div class="row gt"><span>Pintu teknologi: paten dipakai industri nasional 5 tahun+</span><b id="g2"></b></div>
+<div class="row gt"><span>Pintu kebijakan: kebijakan nasional 5 tahun+</span><b id="g3"></b></div>
+<div class="hr"></div>
+<small class="kh">Poin menuju profesor (perlu 450 dari Lektor Kepala)</small>
+<div class="row gt"><span>Poin dampak (minimal 135)</span><b id="p1"></b></div>
+<div class="row gt"><span>Poin penelitian (minimal 135)</span><b id="p2"></b></div>
+<div class="row gt"><span>Total poin (minimal 450)</span><b id="p3"></b></div>
+<div class="cmpb"><div class="bar"><i id="kB"></i></div></div>
+<div class="hr"></div>
+<small class="kh">Bila memakai Jalur Akademisi</small>
+<div class="row"><span>Porsi penelitian, paten dihitung sebagai penelitian (minimal 45%)</span><b id="a1"></b></div>
+<div class="row"><span>Poin yang diakui per tahun (paling banyak 120)</span><b>120</b></div>
+<div class="row"><span>Paling cepat mencapai 450 poin</span><b id="a2"></b></div>
+</div>
+</div>
+<p class="src">Ilustrasi. Di Jalur Profesor Berdampak, paten dan lapangan kerja dihitung sebagai dampak, bukan penelitian, supaya tidak terhitung dua kali. Dalam praktik poin paten dikalikan porsi penulis (inventor utama 60%). Syarat lain tetap wajib: publikasi, beban kerja, dan uji kompetensi.</p>
 </div>
 
 <h2 class="rv" style="font-size:clamp(1.6rem,3.2vw,2.6rem);margin-top:clamp(12px,3vh,32px)">Mengapa dua jalur ini <em>masuk akal</em></h2>
@@ -579,6 +622,44 @@ p{margin:0;max-width:62ch}
   $('#gG').addEventListener('input',function(e){st.g=+e.target.value;calc()});
   $('#gD').addEventListener('input',function(e){st.d=+e.target.value;calc()});
   calc();
+
+  // simulator kedua: kelayakan
+  var K={pi:0,pn:12,ki:2,lk:2,us:15,tp:8,kb:0,rs:140,ln:60};
+  var keys=['pi','pn','ki','lk','us','tp','kb','rs','ln'];
+  var sl={pi:'#kPi',pn:'#kPn',ki:'#kKi',us:'#kUs',tp:'#kTp',rs:'#kRs',ln:'#kLn'};
+  var LK=[0,20,40,60],LKL=['< 1.000','1.000+','10.000+','100.000+'];
+  function mark(el,ok,t){el.textContent=t;el.className=ok?'ok':'no'}
+  function kcalc(){
+    Object.keys(sl).forEach(function(k){$(sl[k]).value=K[k]});
+    $('#oPi').textContent=K.pi;$('#oPn').textContent=K.pn;$('#oKi').textContent=K.ki;
+    $('#oLk').textContent=LKL[K.lk];$('#oUs').textContent=K.us+' tahun';$('#oTp').textContent=K.tp+' tahun';
+    $('#oKb').textContent=K.kb?'Ya':'Tidak';$('#oRs').textContent=K.rs;$('#oLn').textContent=K.ln;
+    $$('#kLk button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.lk?'true':'false')});
+    $$('#kKb button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-v')===K.kb?'true':'false')});
+    var g1=K.lk>=1&&K.us>=10,g2=(K.pi+K.pn)>0&&K.tp>=5,g3=K.kb===1,gate=g1||g2||g3;
+    mark($('#g1'),g1,g1?'Lolos':'Belum');mark($('#g2'),g2,g2?'Lolos':'Belum');mark($('#g3'),g3,g3?'Lolos':'Belum');
+    var dmp=K.pi*60+K.pn*40+K.ki*40+LK[K.lk],tot=dmp+K.rs+K.ln;
+    mark($('#p1'),dmp>=135,fmt(dmp));mark($('#p2'),K.rs>=135,fmt(K.rs));mark($('#p3'),tot>=450,fmt(tot));
+    $('#kB').style.width=Math.min(100,tot/450*100)+'%';
+    var why=[];
+    if(!gate)why.push('belum lolos satu pun pintu gerbang dampak');
+    if(dmp<135)why.push('poin dampak kurang '+fmt(135-dmp));
+    if(K.rs<135)why.push('poin penelitian kurang '+fmt(135-K.rs));
+    if(tot<450)why.push('total poin kurang '+fmt(450-tot));
+    if(!why.length){$('#kV').textContent='Bisa diusulkan sekarang';$('#kW').textContent='Lolos gerbang dampak dan poinnya cukup. Tidak perlu menunggu batas 120 per tahun.'}
+    else{$('#kV').textContent='Belum memenuhi';$('#kW').textContent='Jalur Profesor Berdampak: '+why.join('; ')+'.'}
+    var aRs=K.rs+K.pi*60+K.pn*40+K.ki*40,aTot=aRs+K.ln,pr=aTot?aRs/aTot*100:0;
+    mark($('#a1'),pr>=45,f1(pr)+'%');
+    $('#a2').textContent=f1(450/120)+' tahun';
+  }
+  keys.forEach(function(k){if(sl[k])$(sl[k]).addEventListener('input',function(e){K[k]=+e.target.value;clearPr();kcalc()})});
+  $$('#kLk button').forEach(function(b){b.addEventListener('click',function(){K.lk=+b.getAttribute('data-v');clearPr();kcalc()})});
+  $$('#kKb button').forEach(function(b){b.addEventListener('click',function(){K.kb=+b.getAttribute('data-v');clearPr();kcalc()})});
+  function clearPr(){$$('#layak [data-pr]').forEach(function(x){x.setAttribute('aria-pressed','false')})}
+  $$('#layak [data-pr]').forEach(function(b){b.addEventListener('click',function(){
+    b.getAttribute('data-pr').split(',').forEach(function(v,i){K[keys[i]]=+v});
+    kcalc();clearPr();b.setAttribute('aria-pressed','true')})});
+  kcalc();
 
   // saring negara
   $$('.flt button').forEach(function(b){b.addEventListener('click',function(){
